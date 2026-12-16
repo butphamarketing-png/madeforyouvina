@@ -114,14 +114,29 @@ const voices = [
 ];
 
 const featuredNews = {
-  title: "Du học Hàn Quốc 2026: Điều kiện, chi phí và lộ trình chi tiết cho học sinh Việt Nam",
-  date: "12/12/2026",
-  tag: "Du học Hàn Quốc",
-  image: "/news-featured.jpg",
-  href: "/tin-tuc/du-hoc-2026",
+  title: "M4U ký kết hợp đồng dịch vụ công nghệ với NACENTECH",
+  date: "10/06/2026",
+  tag: "Hợp tác",
+  image: "/kyket-1.jpg",
+  alt: "Đoàn M4U và NACENTECH sau lễ ký kết tại Hà Nội",
+  href: "/tin-tuc/ky-ket-nacentech",
 };
 
 const news = [
+  {
+    title: "Chủ tịch Bùi Thanh Tùng làm việc với các sở, ban, ngành tại Ninh Bình",
+    date: "16/12/2026",
+    tag: "Sự kiện",
+    image: "/ninhbinh-1.jpg",
+    href: "/tin-tuc/lam-viec-ninh-binh",
+  },
+  {
+    title: "MADE FOR YOU VINA tại Techfest Vietnam 2026 cùng Viện trưởng Phạm Hồng Quất",
+    date: "13/12/2026",
+    tag: "Sự kiện",
+    image: "/techfest-1.jpg",
+    href: "/tin-tuc/techfest-2026",
+  },
   {
     title: "Danh sách học bổng du học Hàn Quốc 2026 mới nhất",
     date: "10/12/2026",
@@ -600,17 +615,17 @@ export default function App() {
             </div>
             <ul className="people">
               <li>
+                <img src="/thanh-tung.jpg" alt="Bùi Thanh Tùng" />
+                <div>
+                  <h3>Bùi Thanh Tùng</h3>
+                  <p>Chủ tịch. Công tác tại Lãnh sự quán Việt Nam tại Hàn Quốc từ năm 1997.</p>
+                </div>
+              </li>
+              <li>
                 <img src="/hai-anh.jpg" alt="Nguyễn Thị Hải Anh" />
                 <div>
                   <h3>Nguyễn Thị Hải Anh</h3>
                   <p>Giám đốc điều hành</p>
-                </div>
-              </li>
-              <li>
-                <img src="/thanh-tung.jpg" alt="Bùi Thanh Tùng" />
-                <div>
-                  <h3>Bùi Thanh Tùng</h3>
-                  <p>Chủ tịch</p>
                 </div>
               </li>
             </ul>
@@ -810,7 +825,7 @@ export default function App() {
             <div className="news-grid">
               <article className="news-feature">
                 <a href={featuredNews.href}>
-                  <img src={featuredNews.image} alt="Giảng đường đá nhìn qua cành cây" />
+                  <img src={featuredNews.image} alt={featuredNews.alt} />
                   <span className="news-badge">Tin nổi bật</span>
                   <div className="news-feature-copy">
                     <h3>{featuredNews.title}</h3>

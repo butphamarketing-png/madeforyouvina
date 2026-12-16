@@ -27,6 +27,9 @@ export const pageTitles = {
   "/tin-tuc/hoc-bong-2026": "Học bổng 2026",
   "/tin-tuc/visa-2026": "Visa du học 2026",
   "/tin-tuc/su-kien-tphcm": "Sự kiện tư vấn",
+  "/tin-tuc/techfest-2026": "Techfest Vietnam 2026",
+  "/tin-tuc/lam-viec-ninh-binh": "Làm việc tại Ninh Bình",
+  "/tin-tuc/ky-ket-nacentech": "Ký kết với NACENTECH",
 };
 
 const reasons = [
@@ -50,6 +53,9 @@ const voices = [
 ];
 
 const news = [
+  ["10/06/2026", "Hợp tác", "M4U ký kết hợp đồng dịch vụ công nghệ với NACENTECH", "/kyket-1.jpg", "/tin-tuc/ky-ket-nacentech"],
+  ["16/12/2026", "Sự kiện", "Chủ tịch Bùi Thanh Tùng làm việc với các sở, ban, ngành tại Ninh Bình", "/ninhbinh-1.jpg", "/tin-tuc/lam-viec-ninh-binh"],
+  ["13/12/2026", "Sự kiện", "MADE FOR YOU VINA tại Techfest Vietnam 2026 cùng Viện trưởng Phạm Hồng Quất", "/techfest-1.jpg", "/tin-tuc/techfest-2026"],
   ["12/12/2026", "Du học Hàn Quốc", "Du học Hàn Quốc 2026: Điều kiện, chi phí và lộ trình chi tiết cho học sinh Việt Nam", "/news-featured.jpg", "/tin-tuc/du-hoc-2026"],
   ["10/12/2026", "Học bổng", "Danh sách học bổng du học Hàn Quốc 2026 mới nhất", "/news-scholarship.jpg", "/tin-tuc/hoc-bong-2026"],
   ["08/12/2026", "Hồ sơ – Visa", "Cập nhật chính sách visa du học Hàn Quốc mới nhất năm 2026", "/news-visa.jpg", "/tin-tuc/visa-2026"],
@@ -57,6 +63,56 @@ const news = [
 ];
 
 const articles = {
+  "/tin-tuc/ky-ket-nacentech": {
+    kicker: "10/06/2026 · Hợp tác",
+    title: "M4U ký kết hợp đồng dịch vụ công nghệ với NACENTECH",
+    image: "/kyket-1.jpg",
+    imageAlt: "Đoàn M4U và NACENTECH sau lễ ký kết tại Hà Nội",
+    imagePosition: "center 40%",
+    paragraphs: [
+      "Ngày 10 tháng 6 năm 2026, tại Hà Nội, Công ty TNHH MADE FOR U (M4U) ký kết hợp đồng dịch vụ công nghệ với Trung tâm Thử nghiệm và Thương mại hóa Công nghệ, Viện Đổi mới sáng tạo quốc gia NASENTECH.",
+      "Lễ có tên “Lễ ký kết hợp đồng dịch vụ công nghệ”, giữa Trung tâm Thử nghiệm và Thương mại hóa Công nghệ và Công ty TNHH MADE FOR U. Màn hình buổi lễ ghi logo MFU và NACENTECH.",
+    ],
+    gallery: [
+      ["/kyket-2.png", "Hai bên ký hợp đồng dịch vụ công nghệ"],
+      ["/kyket-3.jpg", "Trao đổi văn bản sau khi ký"],
+      ["/kyket-4.png", "Màn hình lễ ký kết, Hà Nội, ngày 10/6/2026"],
+    ],
+  },
+  "/tin-tuc/lam-viec-ninh-binh": {
+    kicker: "16/12/2026 · Sự kiện",
+    title: "Chủ tịch Bùi Thanh Tùng làm việc tại Ủy ban nhân dân tỉnh Ninh Bình",
+    image: "/ninhbinh-1.jpg",
+    imageAlt: "Đoàn chụp ảnh tại Ủy ban nhân dân tỉnh Ninh Bình",
+    imagePosition: "center 32%",
+    paragraphs: [
+      "Chủ tịch Bùi Thanh Tùng có buổi làm việc với các sở, ban, ngành tại Ủy ban nhân dân tỉnh Ninh Bình.",
+      "Ông công tác tại Lãnh sự quán Việt Nam tại Hàn Quốc từ năm 1997 đến nay, và từng giữ nhiều vai trò, vị trí trong lãnh sự quán.",
+      "Trong thời gian đó, ông hỗ trợ người Việt Nam tại Hàn Quốc, đặc biệt là du học sinh, sinh viên và người lao động.",
+    ],
+    gallery: [
+      ["/ninhbinh-2.jpg", "Phát biểu tại buổi làm việc ở Ủy ban nhân dân tỉnh Ninh Bình"],
+      ["/ninhbinh-4.jpg", "Trao đổi tại bàn họp"],
+      ["/ninhbinh-3.jpg", "Quang cảnh buổi làm việc"],
+    ],
+  },
+  "/tin-tuc/techfest-2026": {
+    kicker: "13/12/2026 · Sự kiện",
+    title: "MADE FOR YOU VINA tại Techfest Vietnam 2026",
+    image: "/techfest-1.jpg",
+    imageAlt: "Ảnh lưu niệm trước backdrop Techfest Vietnam 2026",
+    imagePosition: "center 62%",
+    paragraphs: [
+      "MADE FOR YOU VINA tham gia Techfest Vietnam 2026 cùng Viện trưởng Phạm Hồng Quất, Viện Đổi mới sáng tạo quốc gia NASENTECH.",
+      "Sự kiện diễn ra từ ngày 11 đến 13 tháng 12 năm 2026 tại phố đi bộ Hồ Hoàn Kiếm, Hà Nội. Chủ đề năm nay là “Hành động đột phá, kiến tạo giá trị”.",
+      "Backdrop chương trình ghi Bộ Khoa học và Công nghệ và Ủy ban nhân dân Thành phố Hà Nội. Đoàn chụp ảnh lưu niệm trong các hoạt động của Techfest.",
+    ],
+    gallery: [
+      ["/techfest-2.jpg", "Ảnh bắt tay lưu niệm trước backdrop Techfest Vietnam 2026"],
+      ["/techfest-3.jpg", "Ảnh lưu niệm tại chương trình"],
+      ["/techfest-4.jpg", "Ảnh lưu niệm trước màn hình ký kết tại chương trình"],
+    ],
+  },
   "/tin-tuc/du-hoc-2026": {
     kicker: "12/12/2026 · Du học Hàn Quốc",
     title: "Du học Hàn Quốc 2026: Điều kiện, chi phí và lộ trình",
@@ -104,14 +160,14 @@ const articles = {
   },
 };
 
-function Frame({ kicker, title, lead, image, imageAlt, children }) {
+function Frame({ kicker, title, lead, image, imageAlt, imagePosition, children }) {
   return (
     <article className="page">
       <div className="wrap">
         <p className="eyebrow">{kicker}</p>
         <h1>{title}</h1>
         {lead ? <p className="lead page-lead">{lead}</p> : null}
-        {image ? <img className="page-hero" src={image} alt={imageAlt || ""} /> : null}
+        {image ? <img className={imagePosition ? "page-hero page-hero-people" : "page-hero"} src={image} alt={imageAlt || ""} style={imagePosition ? { objectPosition: imagePosition } : undefined} /> : null}
         <div className="page-body">{children}</div>
         <div className="actions">
           <a className="btn btn-red" href="/#lien-he">Đăng ký tư vấn</a>
@@ -205,21 +261,22 @@ export default function InnerPage({ path }) {
       >
         <div className="story">
           <p>
-            Công ty được dẫn dắt bởi bà Nguyễn Thị Hải Anh, Giám đốc điều hành, và ông Bùi Thanh Tùng, Chủ tịch. MADE FOR YOU VINA ra đời để đồng hành, tư vấn và hỗ trợ toàn diện cho người có ước mơ du học Hàn Quốc. Vốn điều lệ 1.000.000.000 đồng. Hotline <a href={`tel:${PHONE}`}>{PHONE_LABEL}</a>. Email <a href={`mailto:${EMAIL}`}>{EMAIL}</a>.
+            Công ty được dẫn dắt bởi ông Bùi Thanh Tùng, Chủ tịch, và bà Nguyễn Thị Hải Anh, Giám đốc điều hành. MADE FOR YOU VINA ra đời để đồng hành, tư vấn và hỗ trợ toàn diện cho người có ước mơ du học Hàn Quốc. Vốn điều lệ 1.000.000.000 đồng. Hotline <a href={`tel:${PHONE}`}>{PHONE_LABEL}</a>. Email <a href={`mailto:${EMAIL}`}>{EMAIL}</a>.
           </p>
           <div className="leaders">
-            <figure>
-              <img src="/hai-anh.jpg" alt="Nguyễn Thị Hải Anh, Giám đốc điều hành" />
-              <figcaption>
-                <strong>Nguyễn Thị Hải Anh</strong>
-                <span>Giám đốc điều hành</span>
-              </figcaption>
-            </figure>
             <figure>
               <img src="/thanh-tung.jpg" alt="Bùi Thanh Tùng, Chủ tịch" />
               <figcaption>
                 <strong>Bùi Thanh Tùng</strong>
                 <span>Chủ tịch</span>
+                <p>Công tác tại Lãnh sự quán Việt Nam tại Hàn Quốc từ năm 1997 đến nay. Ông từng giữ nhiều vai trò và vị trí trong lãnh sự quán, hỗ trợ người Việt Nam tại Hàn Quốc, đặc biệt là du học sinh, sinh viên và người lao động.</p>
+              </figcaption>
+            </figure>
+            <figure>
+              <img src="/hai-anh.jpg" alt="Nguyễn Thị Hải Anh, Giám đốc điều hành" />
+              <figcaption>
+                <strong>Nguyễn Thị Hải Anh</strong>
+                <span>Giám đốc điều hành</span>
               </figcaption>
             </figure>
           </div>
@@ -442,8 +499,15 @@ export default function InnerPage({ path }) {
   if (articles[path]) {
     const article = articles[path];
     return (
-      <Frame kicker={article.kicker} title={article.title} image={article.image} imageAlt={article.imageAlt}>
+      <Frame kicker={article.kicker} title={article.title} image={article.image} imageAlt={article.imageAlt} imagePosition={article.imagePosition}>
         {article.paragraphs.map((text) => <p key={text}>{text}</p>)}
+        {article.gallery ? (
+          <div className="article-gallery">
+            {article.gallery.map(([src, alt]) => (
+              <img key={src} src={src} alt={alt} />
+            ))}
+          </div>
+        ) : null}
         <p><a href="/tin-tuc">Về danh sách tin</a></p>
       </Frame>
     );
@@ -451,11 +515,11 @@ export default function InnerPage({ path }) {
 
   if (path === "/tin-tuc") {
     return (
-      <Frame kicker="Tin tức và sự kiện" title="Cập nhật thông tin du học Hàn Quốc" lead="Bốn tin đang đăng. Bấm đăng ký tư vấn nếu bạn muốn được giải thích từng tin." image="/news-featured.jpg" imageAlt="Giảng đường đá nhìn qua cành cây">
+      <Frame kicker="Tin tức và sự kiện" title="Cập nhật thông tin du học Hàn Quốc" lead="Bảy tin đang đăng. Bấm đăng ký tư vấn nếu bạn muốn được giải thích từng tin." image="/kyket-1.jpg" imageAlt="Đoàn M4U và NACENTECH sau lễ ký kết tại Hà Nội" imagePosition="center 40%">
         <ul className="page-cards">
           {news.map(([date, tag, title, image, href]) => (
             <li key={title}>
-              <img src={image} alt="" />
+              <img src={image} alt="" style={String(image).startsWith("/techfest") ? { objectPosition: "center 62%" } : undefined} />
               <h2>{title}</h2>
               <p>{date} · {tag}</p>
               <a href={href}>Đọc tin</a>
