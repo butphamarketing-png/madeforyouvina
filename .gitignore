@@ -1,5 +1,6 @@
 node_modules
 dist
+.slide-tmp
 .DS_Store
 .env
 .env.*

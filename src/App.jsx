@@ -1,216 +1,41 @@
 import { useEffect, useState } from "react";
 import ConsultForm from "./ConsultForm.jsx";
-import InnerPage, { pageTitles } from "./InnerPage.jsx";
-import { levels, regions, schools, visaMeaning, visas } from "./schools.js";
+import { copy, pageTitle } from "./copy.js";
+import InnerPage from "./InnerPage.jsx";
+import { useLang } from "./lang.jsx";
+import { field, levels, regions, schools, visas } from "./schools.js";
 
 const PHONE = "0928188811";
 const PHONE_LABEL = "0928 188 811";
 const EMAIL = "m4uvina@gmail.com";
 const ZALO = "https://zalo.me/0928188811";
 
-const why = [
-  {
-    title: "Nền giáo dục chất lượng",
-    text: "Top đầu châu Á, bằng cấp được công nhận quốc tế.",
-  },
-  {
-    title: "Chi phí hợp lý",
-    text: "Học phí và sinh hoạt phí phù hợp, nhiều chương trình hỗ trợ.",
-  },
-  {
-    title: "Học bổng đa dạng",
-    text: "Nhiều suất học bổng từ 30% – 100% học phí.",
-  },
-  {
-    title: "Cơ hội việc làm rộng mở",
-    text: "Dễ dàng làm thêm khi học và nhiều cơ hội việc làm sau tốt nghiệp.",
-  },
-  {
-    title: "Văn hóa gần gũi",
-    text: "Nhiều nét tương đồng với Việt Nam, dễ hòa nhập và thích nghi.",
-  },
-  {
-    title: "Cơ hội phát triển lâu dài",
-    text: "Có thể học nâng cao, làm việc và định cư theo chính sách hỗ trợ của Hàn Quốc.",
-  },
-];
+const offerImages = ["/svc-1.jpg", "/svc-2.jpg", "/svc-3.jpg", "/svc-4.jpg", "/svc-5.jpg", "/svc-6.jpg"];
 
-const pillars = [
-  {
-    title: "Sứ mệnh",
-    text: "Giúp học viên tiếp cận nền giáo dục tiên tiến, mở rộng cơ hội học tập và phát triển nghề nghiệp quốc tế.",
-  },
-  {
-    title: "Lĩnh vực hoạt động",
-    text: "Tư vấn du học Hàn Quốc, đào tạo tiếng Hàn, xử lý hồ sơ và visa, hỗ trợ học tập và việc làm tại Hàn Quốc.",
-  },
-  {
-    title: "Cam kết",
-    text: "Đồng hành tận tâm, minh bạch và lâu dài cùng học viên trên suốt hành trình từ Việt Nam đến Hàn Quốc.",
-  },
-];
-
-const offers = [
-  {
-    title: "Tư vấn du học",
-    text: "Chọn trường, chọn ngành và lộ trình phù hợp với năng lực của bạn.",
-    href: "/vi-sao",
-    image: "/svc-1.jpg",
-  },
-  {
-    title: "Đào tạo tiếng Hàn",
-    text: "Nâng cao năng lực tiếng Hàn, đáp ứng yêu cầu nhập học.",
-    href: "/tieng-han",
-    image: "/svc-2.jpg",
-  },
-  {
-    title: "Hồ sơ và visa",
-    text: "Hỗ trợ chuẩn bị hồ sơ, xin visa D-4-1, D-2-1, D-2-2, D-2-6.",
-    href: "/ho-so",
-    image: "/svc-3.jpg",
-  },
-  {
-    title: "Săn học bổng",
-    text: "Tìm kiếm và tư vấn các chương trình học bổng phù hợp.",
-    href: "/vi-sao",
-    image: "/svc-4.jpg",
-  },
-  {
-    title: "Hỗ trợ tại Hàn Quốc",
-    text: "Hướng dẫn nhập học, định cư, sinh hoạt và ổn định cuộc sống.",
-    href: "/tai-han-quoc",
-    image: "/svc-5.jpg",
-  },
-  {
-    title: "Định hướng tương lai",
-    text: "Tư vấn việc làm, thực tập và lộ trình phát triển sau khi tốt nghiệp.",
-    href: "/sau-tot-nghiep",
-    image: "/svc-6.jpg",
-  },
-];
-
-const voices = [
-  {
-    quote:
-      "Nhờ sự tư vấn tận tâm và hỗ trợ chi tiết từ MADE FOR YOU VINA, mình đã hoàn thành hồ sơ visa D-2 và nhập học tại Hàn Quốc đúng kế hoạch. Rất cảm ơn đội ngũ đã luôn đồng hành và giải đáp mọi thắc mắc!",
-    name: "Nguyễn Minh Anh",
-    role: "Du học sinh ngành Truyền thông",
-    school: "Đại học Hanyang",
-  },
-  {
-    quote:
-      "Lớp tiếng Hàn tại MADE FOR YOU VINA rất chất lượng, giáo viên nhiệt tình và lộ trình rõ ràng. Nhờ vậy, mình tự tin hơn khi phỏng vấn visa và nhanh chóng hòa nhập với môi trường học tập tại Hàn Quốc.",
-    name: "Trần Hoài Nam",
-    role: "Du học sinh ngành Kinh doanh",
-    school: "Đại học Korea",
-  },
-  {
-    quote:
-      "Từ khâu chọn trường, chuẩn bị hồ sơ đến hỗ trợ khi sang Hàn, mình đều nhận được sự hướng dẫn tận tình, chuyên nghiệp. MADE FOR YOU VINA thực sự là người bạn đồng hành đáng tin cậy!",
-    name: "Lê Thị Thu Hằng",
-    role: "Du học sinh ngành Ngôn ngữ Hàn",
-    school: "Đại học Yonsei",
-  },
-];
-
-const featuredNews = {
-  title: "M4U ký kết hợp đồng dịch vụ công nghệ với NACENTECH",
+const featuredMeta = {
   date: "10/06/2026",
-  tag: "Hợp tác",
   image: "/kyket-1.jpg",
-  alt: "Đoàn M4U và NACENTECH sau lễ ký kết tại Hà Nội",
   href: "/tin-tuc/ky-ket-nacentech",
 };
 
-const news = [
-  {
-    title: "Chủ tịch Bùi Thanh Tùng làm việc với các sở, ban, ngành tại Ninh Bình",
-    date: "16/12/2026",
-    tag: "Sự kiện",
-    image: "/ninhbinh-1.jpg",
-    href: "/tin-tuc/lam-viec-ninh-binh",
-  },
-  {
-    title: "MADE FOR YOU VINA tại Techfest Vietnam 2026 cùng Viện trưởng Phạm Hồng Quất",
-    date: "13/12/2026",
-    tag: "Sự kiện",
-    image: "/techfest-1.jpg",
-    href: "/tin-tuc/techfest-2026",
-  },
-  {
-    title: "Danh sách học bổng du học Hàn Quốc 2026 mới nhất",
-    date: "10/12/2026",
-    tag: "Học bổng",
-    image: "/news-scholarship.jpg",
-    href: "/tin-tuc/hoc-bong-2026",
-  },
-  {
-    title: "Cập nhật chính sách visa du học Hàn Quốc mới nhất năm 2026",
-    date: "08/12/2026",
-    tag: "Hồ sơ – Visa",
-    image: "/news-visa.jpg",
-    href: "/tin-tuc/visa-2026",
-  },
-  {
-    title: "Sự kiện tư vấn du học Hàn Quốc cùng MADE FOR YOU VINA tại TP. Hồ Chí Minh",
-    date: "05/12/2026",
-    tag: "Sự kiện",
-    image: "/news-event.jpg",
-    href: "/tin-tuc/su-kien-tphcm",
-  },
-];
-
-const steps = [
-  {
-    title: "Tư vấn và lựa chọn lộ trình",
-    text: "Định hướng trường, ngành học phù hợp với mục tiêu và năng lực của bạn.",
-  },
-  {
-    title: "Đào tạo tiếng Hàn",
-    text: "Nâng cao năng lực tiếng Hàn, chuẩn bị cho học tập và xin visa.",
-  },
-  {
-    title: "Chuẩn bị hồ sơ và xin visa",
-    text: "Hướng dẫn, hoàn thiện hồ sơ du học và hỗ trợ xin visa đúng quy định.",
-  },
-  {
-    title: "Nhập cảnh Hàn Quốc",
-    text: "Hỗ trợ đặt vé, hướng dẫn thủ tục nhập cảnh và đón sân bay.",
-  },
-  {
-    title: "Nhập học và ổn định cuộc sống",
-    text: "Hỗ trợ nhập học, tìm chỗ ở, mở tài khoản, đăng ký sim và hòa nhập môi trường mới.",
-  },
-  {
-    title: "Hỗ trợ học tập và việc làm",
-    text: "Đồng hành trong suốt quá trình học, giới thiệu việc làm thêm và định hướng việc làm sau tốt nghiệp.",
-  },
+const newsMeta = [
+  { date: "16/12/2026", image: "/ninhbinh-1.jpg", href: "/tin-tuc/lam-viec-ninh-binh" },
+  { date: "13/12/2026", image: "/techfest-1.jpg", href: "/tin-tuc/techfest-2026" },
+  { date: "10/12/2026", image: "/news-scholarship.jpg", href: "/tin-tuc/hoc-bong-2026" },
+  { date: "08/12/2026", image: "/news-visa.jpg", href: "/tin-tuc/visa-2026" },
+  { date: "05/12/2026", image: "/news-event.jpg", href: "/tin-tuc/su-kien-tphcm" },
 ];
 
 const slides = [
-  {
-    src: "/hero.jpg",
-    alt: "Hyangwonjeong tại cung Gyeongbokgung mùa xuân",
-  },
-  {
-    src: "/why.jpg",
-    alt: "Sinh viên đi trên khuôn viên tại Seoul",
-    focus: "center 74%",
-  },
+  { src: "/hero.jpg" },
+  { src: "/why.jpg", focus: "center 74%" },
 ];
 
-const partners = [
-  { name: "Đại học Kookmin", korean: "국민대학교", city: "Seoul", image: "/kookmin.jpg" },
-  { name: "Đại học Hanyang", korean: "한양대학교", city: "Seoul", image: "/hanyang.jpg" },
-  { name: "Đại học Yonsei", korean: "연세대학교", city: "Seoul", image: "/yonsei.jpg" },
-  { name: "Đại học Korea", korean: "고려대학교", city: "Seoul", image: "/korea.jpg" },
-  { name: "Đại học Quốc gia Seoul", korean: "서울대학교", city: "Seoul", mark: "SNU" },
-  { name: "Đại học Sungkyunkwan", korean: "성균관대학교", city: "Seoul", mark: "SKKU" },
-  { name: "Đại học Quốc gia Pusan", korean: "부산대학교", city: "Busan", mark: "PNU" },
-  { name: "Đại học Quốc gia Kyungpook", korean: "경북대학교", city: "Daegu", mark: "KNU" },
-];
+const partners = ["yonsei", "hanyang", "snu", "chungang", "sookmyung", "seoultech", "donga", "kyonggi"].map((id) => schools.find((school) => school.id === id));
 
 function Splash() {
+  const { lang } = useLang();
+  const t = copy[lang];
   const [phase, setPhase] = useState("on");
 
   useEffect(() => {
@@ -248,7 +73,7 @@ function Splash() {
       <div className="splash-center">
         <img src="/logo.png" alt="" />
         <span className="splash-spin" aria-hidden="true" />
-        <p>Đang tải dữ liệu...</p>
+        <p>{t.loading}</p>
       </div>
       <svg className="splash-city" viewBox="0 0 520 180" aria-hidden="true">
         <path fill="#c5d9f2" d="M40 150 L40 110 L58 110 L58 90 L78 90 L78 120 L96 120 L96 70 L120 70 L120 150 Z M140 150 L140 100 L168 100 L168 78 L190 78 L190 150 Z M210 150 L210 88 L228 88 L228 60 L246 48 L264 60 L264 88 L282 88 L282 150 Z M300 150 L300 96 L340 96 L340 150 Z" />
@@ -267,6 +92,8 @@ function Splash() {
 }
 
 function Banner() {
+  const { lang } = useLang();
+  const t = copy[lang];
   const [index, setIndex] = useState(0);
 
   useEffect(() => {
@@ -283,17 +110,17 @@ function Banner() {
   }
 
   return (
-    <section className="banner" id="dau-trang" aria-roledescription="trình chiếu" aria-label="Hình ảnh du học Hàn Quốc">
+    <section className="banner" id="dau-trang" aria-roledescription={t.slideshow} aria-label={t.bannerLabel}>
       <div className="banner-frame">
         {slides.map((slide, slideIndex) => (
           <div className={slideIndex === index ? "banner-slide is-on" : "banner-slide"} key={slide.src}>
-            <img src={slide.src} alt={slideIndex === index ? slide.alt : ""} style={slide.focus ? { objectPosition: slide.focus } : undefined} />
+            <img src={slide.src} alt={slideIndex === index ? t.slides[slideIndex] : ""} style={slide.focus ? { objectPosition: slide.focus } : undefined} />
           </div>
         ))}
-        <button type="button" className="banner-arrow prev" onClick={() => go(index - 1)} aria-label="Ảnh trước">
+        <button type="button" className="banner-arrow prev" onClick={() => go(index - 1)} aria-label={t.prevPhoto}>
           ‹
         </button>
-        <button type="button" className="banner-arrow next" onClick={() => go(index + 1)} aria-label="Ảnh sau">
+        <button type="button" className="banner-arrow next" onClick={() => go(index + 1)} aria-label={t.nextPhoto}>
           ›
         </button>
         <div className="banner-dots">
@@ -302,7 +129,7 @@ function Banner() {
               key={slide.src}
               type="button"
               className={slideIndex === index ? "is-active" : undefined}
-              aria-label={`Ảnh ${slideIndex + 1}`}
+              aria-label={t.photoN(slideIndex + 1)}
               aria-current={slideIndex === index ? "true" : undefined}
               onClick={() => setIndex(slideIndex)}
             />
@@ -314,6 +141,8 @@ function Banner() {
 }
 
 function PartnerRail() {
+  const { lang } = useLang();
+  const t = copy[lang];
   const per = 4;
   const pages = Math.ceil(partners.length / per);
   const [page, setPage] = useState(0);
@@ -326,114 +155,57 @@ function PartnerRail() {
   return (
     <section className="partners" id="truong">
       <div className="wrap">
-        <p className="eyebrow">Các trường đại học liên kết</p>
-        <h2>Đối tác uy tín tại Hàn Quốc</h2>
-        <p className="offer-lead">
-          MADE FOR YOU VINA hợp tác với nhiều trường đại học, cao đẳng chất lượng
-          tại Hàn Quốc, đáp ứng đa dạng ngành học và nguyện vọng của học viên.
-        </p>
+        <p className="eyebrow">{t.partnersEyebrow}</p>
+        <h2>{t.partnersTitle}</h2>
+        <p className="offer-lead">{t.partnersLead}</p>
         <div className="rail">
-          <button type="button" className="rail-arrow" onClick={() => go(page - 1)} aria-label="Trang trước">
+          <button type="button" className="rail-arrow" onClick={() => go(page - 1)} aria-label={t.prevPage}>
             ‹
           </button>
           <ul className="partner-grid">
             {visible.map((school) => (
-              <li key={school.name}>
+              <li key={school.id}>
                 <div className="partner-photo">
                   {school.image ? (
                     <img src={school.image} alt="" />
                   ) : (
-                    <span>{school.mark}</span>
+                    <span>{school.korean.slice(0, 1)}</span>
                   )}
                 </div>
-                <h3>{school.name}</h3>
-                <p lang="ko">{school.korean}</p>
+                <h3>{lang === "ko" ? school.korean : school.name}</h3>
+                {lang === "vi" ? <p lang="ko">{school.korean}</p> : <p>{school.name}</p>}
                 <div className="partner-foot">
-                  <span>{school.city}</span>
-                  <a href="#danh-sach" aria-label={`Xem ${school.name}`}>
+                  <span>{field(lang, school.city)}</span>
+                  <a href={`/truong#${school.id}`} aria-label={t.seeSchool(lang === "ko" ? school.korean : school.name)}>
                     →
                   </a>
                 </div>
               </li>
             ))}
           </ul>
-          <button type="button" className="rail-arrow" onClick={() => go(page + 1)} aria-label="Trang sau">
+          <button type="button" className="rail-arrow" onClick={() => go(page + 1)} aria-label={t.nextPage}>
             ›
           </button>
         </div>
-        <div className="dots" role="group" aria-label="Chọn trang trường">
+        <div className="dots" role="group" aria-label={t.pickPage}>
           {Array.from({ length: pages }, (_, index) => (
             <button
               key={index}
               type="button"
               className={index === page ? "is-active" : undefined}
               aria-current={index === page ? "true" : undefined}
-              aria-label={`Trang ${index + 1}`}
+              aria-label={t.pageN(index + 1)}
               onClick={() => setPage(index)}
             />
           ))}
         </div>
-        <a className="btn btn-line more-schools" href="#danh-sach">
-          Xem tất cả trường liên kết
+        <a className="btn btn-line more-schools" href="/truong">
+          {t.allSchools}
         </a>
       </div>
     </section>
   );
 }
-
-const topLinks = [
-  ["Về MADE FOR YOU VINA", "/gioi-thieu"],
-  ["Dịch vụ chính", "/dich-vu"],
-  ["Cảm nhận học viên", "/cam-nhan"],
-  ["Tuyển dụng", "/tuyen-dung"],
-  ["Liên hệ", "/lien-he"],
-  ["Đăng nhập học viên", "/dang-nhap"],
-];
-
-const menus = [
-  {
-    label: "Du học",
-    href: "/vi-sao",
-    links: [
-      ["Vì sao Hàn Quốc", "/vi-sao"],
-      ["Quy trình 6 bước", "/quy-trinh"],
-      ["Tra cứu trường", "/truong"],
-    ],
-  },
-  {
-    label: "Tiếng Hàn",
-    href: "/tieng-han",
-    links: [["Học tiếng và ôn TOPIK", "/tieng-han"]],
-  },
-  {
-    label: "Hồ sơ",
-    href: "/ho-so",
-    links: [
-      ["Visa D-4-1, D-2-1, D-2-2, D-2-6", "/ho-so"],
-      ["Đánh giá hồ sơ", "/#lien-he"],
-    ],
-  },
-  {
-    label: "Tại Hàn Quốc",
-    href: "/tai-han-quoc",
-    links: [["Ổn định sau khi nhập cảnh", "/tai-han-quoc"]],
-  },
-  {
-    label: "Việc làm",
-    href: "/viec-lam",
-    links: [["Làm thêm và việc làm sau này", "/viec-lam"]],
-  },
-  {
-    label: "Sau tốt nghiệp",
-    href: "/sau-tot-nghiep",
-    links: [["Ở lại Hàn Quốc hoặc về nước", "/sau-tot-nghiep"]],
-  },
-  {
-    label: "Công cụ",
-    href: "/truong",
-    links: [["Tra cứu trường", "/truong"]],
-  },
-];
 
 function usePath() {
   const [path, setPath] = useState(() => window.location.pathname);
@@ -447,10 +219,18 @@ function usePath() {
   return path;
 }
 
+function optionLabel(t, item, map) {
+  if (item === "Tất cả") return t.all;
+  return map[item] || item;
+}
+
 export default function App() {
+  const { lang, setLang } = useLang();
+  const t = copy[lang];
   const [region, setRegion] = useState("Tất cả");
   const [level, setLevel] = useState("Tất cả");
   const [visa, setVisa] = useState("Tất cả");
+  const [menuOpen, setMenuOpen] = useState(false);
   const path = usePath();
 
   useEffect(() => {
@@ -477,8 +257,17 @@ export default function App() {
 
   useEffect(() => {
     document.title = path === "/"
-      ? "MADE FOR YOU VINA — Du học Hàn Quốc"
-      : `${pageTitles[path] || "Không thấy trang"} — MADE FOR YOU VINA`;
+      ? t.homeTitle
+      : `${pageTitle(lang, path) || t.notFoundTitle} — MADE FOR YOU VINA`;
+    const meta = document.querySelector('meta[name="description"]');
+    if (meta) meta.setAttribute("content", t.meta);
+  }, [path, lang, t]);
+
+  useEffect(() => {
+    setMenuOpen(false);
+  }, [path]);
+
+  useEffect(() => {
     if (path === "/" && window.location.hash) {
       document.querySelector(window.location.hash)?.scrollIntoView();
     } else if (path !== "/") {
@@ -487,7 +276,7 @@ export default function App() {
   }, [path]);
 
   const list = schools.filter((school) => {
-    if (region !== "Tất cả" && school.city !== region) return false;
+    if (region !== "Tất cả" && school.region !== region) return false;
     if (level !== "Tất cả" && !school.levels.includes(level)) return false;
     if (visa !== "Tất cả" && !school.visas.includes(visa)) return false;
     return true;
@@ -497,21 +286,28 @@ export default function App() {
     <>
       <Splash />
       <a className="skip" href="#noi-dung">
-        Tới nội dung
+        {t.skip}
       </a>
       <header className="header">
         <div className="utility">
           <div className="wrap utility-bar">
-            <nav className="utility-links" aria-label="Liên kết phụ">
-              {topLinks.map(([label, href]) => (
-                <a key={label} href={href}>
+            <nav className="utility-links" aria-label={t.utilityLabel}>
+              {t.topLinks.map(([label, href]) => (
+                <a key={href} href={href}>
                   {label}
                 </a>
               ))}
             </nav>
-            <a className="hotline" href={`tel:${PHONE}`}>
-              Hotline: <strong>{PHONE_LABEL}</strong>
-            </a>
+            <div className="utility-end">
+              <div className="lang-switch" role="group" aria-label={t.langLabel}>
+                <button type="button" className={lang === "vi" ? "is-on" : undefined} aria-pressed={lang === "vi"} onClick={() => setLang("vi")}>Việt</button>
+                <span aria-hidden="true">|</span>
+                <button type="button" className={lang === "ko" ? "is-on" : undefined} aria-pressed={lang === "ko"} onClick={() => setLang("ko")}>한</button>
+              </div>
+              <a className="hotline" href={`tel:${PHONE}`}>
+                {t.hotline}: <strong>{PHONE_LABEL}</strong>
+              </a>
+            </div>
           </div>
         </div>
         <div className="wrap header-bar">
@@ -519,8 +315,8 @@ export default function App() {
             <img src="/logo.png" alt="" />
           </a>
           <span className="logo-rule" aria-hidden="true" />
-          <nav className="nav" aria-label="Mục trên trang">
-            {menus.map((menu) => (
+          <nav id="site-nav" className={menuOpen ? "nav is-open" : "nav"} aria-label={t.navLabel} onClick={() => setMenuOpen(false)}>
+            {t.menus.map((menu) => (
               <div className="menu" key={menu.label}>
                 <a href={menu.href}>
                   {menu.label}
@@ -537,6 +333,12 @@ export default function App() {
                 </div>
               </div>
             ))}
+            <div className="nav-extra">
+              {t.topLinks.map(([label, href]) => (
+                <a key={href} href={href}>{label}</a>
+              ))}
+              <a href="/lien-he">{t.consultCta}</a>
+            </div>
           </nav>
           <a className="btn btn-red header-cta" href="/lien-he">
             <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -548,8 +350,23 @@ export default function App() {
               />
               <path d="M8 12 h8 M8 16 h6" stroke="currentColor" strokeWidth="1.6" />
             </svg>
-            Đánh giá hồ sơ
+            {t.consultCta}
           </a>
+          <button
+            type="button"
+            className={menuOpen ? "menu-toggle is-open" : "menu-toggle"}
+            aria-expanded={menuOpen}
+            aria-controls="site-nav"
+            aria-label={menuOpen ? t.menuClose : t.menu}
+            onClick={() => setMenuOpen((open) => !open)}
+          >
+            <span className="menu-icon" aria-hidden="true">
+              <span />
+              <span />
+              <span />
+            </span>
+            {menuOpen ? t.menuClose : t.menu}
+          </button>
         </div>
       </header>
 
@@ -559,37 +376,26 @@ export default function App() {
         <Banner />
         <section className="intro">
           <div className="wrap intro-grid">
-            <img
-              src="/intro.jpg"
-              alt="Người đang soạn hồ sơ trên máy tính"
-            />
+            <img src="/intro.jpg" alt={t.introAlt} />
             <div>
-              <h1>MADE FOR YOU VINA – Đồng hành cùng ước mơ du học Hàn Quốc</h1>
-              <p className="lead">
-                MADE FOR YOU VINA là đơn vị tư vấn du học Hàn Quốc, chuyên cung
-                cấp giải pháp toàn diện từ đào tạo tiếng Hàn, chuẩn bị hồ sơ,
-                xin visa đến hỗ trợ học tập và ổn định cuộc sống tại Hàn Quốc.
-              </p>
+              <h1>{t.introTitle}</h1>
+              <p className="lead">{t.introLead}</p>
               <ul className="pillars">
-                {pillars.map((item, index) => (
-                  <li key={item.title}>
+                {t.pillars.map(([title, text], index) => (
+                  <li key={title}>
                     <span className="pillar-icon" aria-hidden="true">
                       {index + 1}
                     </span>
                     <div>
-                      <h2>{item.title}</h2>
-                      <p>{item.text}</p>
+                      <h2>{title}</h2>
+                      <p>{text}</p>
                     </div>
                   </li>
                 ))}
               </ul>
               <div className="actions">
-                <a className="btn btn-red" href="/gioi-thieu">
-                  Tìm hiểu thêm
-                </a>
-                <a className="btn btn-line" href="/lien-he">
-                  Đăng ký tư vấn
-                </a>
+                <a className="btn btn-red" href="/gioi-thieu">{t.learnMore}</a>
+                <a className="btn btn-line" href="/lien-he">{t.register}</a>
               </div>
             </div>
           </div>
@@ -598,34 +404,26 @@ export default function App() {
         <section className="about-showcase" id="gioi-thieu">
           <div className="wrap about-showcase-grid">
             <div>
-              <p className="eyebrow">Về MADE FOR YOU VINA</p>
-              <h2>Giới thiệu</h2>
-              <p>
-                Công ty TNHH MADE FOR YOU VINA được thành lập ngày 26 tháng 10
-                năm 2026, với khát vọng mở cánh cửa giáo dục quốc tế cho các bạn
-                trẻ Việt Nam.
-              </p>
-              <p>
-                Với sứ mệnh đồng hành cùng học sinh, sinh viên trên hành trình du học
-                và phát triển tương lai, MADE FOR YOU VINA luôn nỗ lực mang đến những
-                giải pháp tư vấn chuyên nghiệp, minh bạch và hiệu quả.
-              </p>
-              <p className="capital">Vốn điều lệ 1.000.000.000 đồng.</p>
-              <a className="btn btn-navy" href="/gioi-thieu">Tìm hiểu thêm →</a>
+              <p className="eyebrow">{t.aboutEyebrow}</p>
+              <h2>{t.aboutTitle}</h2>
+              <p>{t.aboutP1}</p>
+              <p>{t.aboutP2}</p>
+              <p className="capital">{t.capital}</p>
+              <a className="btn btn-navy" href="/gioi-thieu">{t.learnMoreArrow}</a>
             </div>
             <ul className="leader-cards">
               <li>
                 <img src="/thanh-tung.jpg" alt="Bùi Thanh Tùng" />
                 <div>
                   <h3>Bùi Thanh Tùng</h3>
-                  <p>Chủ tịch. Chuyên gia Viện Đổi mới sáng tạo quốc gia NACENTECH và chuyên gia cấp cao Trung tâm Hỗ trợ khởi nghiệp quốc gia NSSC, Bộ Khoa học và Công nghệ.</p>
+                  <p>{t.chairman}</p>
                 </div>
               </li>
               <li>
                 <img src="/hai-anh.jpg" alt="Nguyễn Thị Hải Anh" />
                 <div>
                   <h3>Nguyễn Thị Hải Anh</h3>
-                  <p>Giám đốc điều hành</p>
+                  <p>{t.director}</p>
                 </div>
               </li>
             </ul>
@@ -634,20 +432,17 @@ export default function App() {
 
         <section className="offers" id="dich-vu">
           <div className="wrap">
-            <p className="eyebrow">Dịch vụ chính</p>
-            <h2>Giải pháp du học Hàn Quốc toàn diện</h2>
-            <p className="offer-lead">
-              Hỗ trợ bạn từ bước chuẩn bị tại Việt Nam đến khi ổn định học tập
-              và cuộc sống tại Hàn Quốc.
-            </p>
+            <p className="eyebrow">{t.offersEyebrow}</p>
+            <h2>{t.offersTitle}</h2>
+            <p className="offer-lead">{t.offersLead}</p>
             <ul className="offer-grid">
-              {offers.map((item) => (
-                <li key={item.title}>
-                  <a href={item.href}>
-                    <img className="offer-visual" src={item.image} alt="" />
+              {t.offers.map(([title, text, href], index) => (
+                <li key={href + title}>
+                  <a href={href}>
+                    <img className="offer-visual" src={offerImages[index]} alt="" />
                     <span>
-                      <strong>{item.title}</strong>
-                      <small>{item.text}</small>
+                      <strong>{title}</strong>
+                      <small>{text}</small>
                     </span>
                     <span className="offer-go" aria-hidden="true">
                       →
@@ -661,26 +456,19 @@ export default function App() {
 
         <section className="why-band" id="vi-sao">
           <div className="wrap why-grid">
-            <img
-              src="/why.jpg"
-              alt="Sinh viên đi trên khuôn viên tại Seoul"
-            />
+            <img src="/why.jpg" alt={t.whyAlt} />
             <div>
-              <p className="eyebrow">Vì sao chọn</p>
-              <h2>Hàn Quốc để du học?</h2>
-              <p className="offer-lead">
-                Hàn Quốc là điểm đến lý tưởng cho du học sinh Việt Nam với chất
-                lượng giáo dục hàng đầu, nhiều học bổng và cơ hội phát triển lâu
-                dài.
-              </p>
+              <p className="eyebrow">{t.whyEyebrow}</p>
+              <h2>{t.whyTitle}</h2>
+              <p className="offer-lead">{t.whyLead}</p>
               <ul className="why-cards">
-                {why.map((item, index) => (
-                  <li key={item.title}>
+                {t.why.map(([title, text], index) => (
+                  <li key={title}>
                     <span className="why-icon" aria-hidden="true">
                       {index + 1}
                     </span>
-                    <h3>{item.title}</h3>
-                    <p>{item.text}</p>
+                    <h3>{title}</h3>
+                    <p>{text}</p>
                   </li>
                 ))}
               </ul>
@@ -690,19 +478,16 @@ export default function App() {
 
         <section className="process" id="quy-trinh">
           <div className="wrap">
-            <p className="eyebrow">Quy trình du học Hàn Quốc</p>
-            <h2>6 bước đơn giản, rõ ràng</h2>
-            <p className="offer-lead">
-              Lộ trình được xây dựng chuyên nghiệp, đồng hành cùng bạn từ khi
-              chuẩn bị hồ sơ đến khi ổn định học tập tại Hàn Quốc.
-            </p>
+            <p className="eyebrow">{t.stepsEyebrow}</p>
+            <h2>{t.stepsTitle}</h2>
+            <p className="offer-lead">{t.stepsLead}</p>
             <ol className="steps">
-              {steps.map((item, index) => (
-                <li key={item.title}>
-                  <span className="step-badge">Bước {index + 1}</span>
-                  <h3>{item.title}</h3>
-                  <p>{item.text}</p>
-                  {index < steps.length - 1 ? (
+              {t.steps.map(([title, text], index) => (
+                <li key={title}>
+                  <span className="step-badge">{t.step} {index + 1}</span>
+                  <h3>{title}</h3>
+                  <p>{text}</p>
+                  {index < t.steps.length - 1 ? (
                     <span className="step-go" aria-hidden="true">
                       →
                     </span>
@@ -718,63 +503,50 @@ export default function App() {
         <section className="section section-line" id="danh-sach">
           <div className="wrap">
             <div className="section-head">
-              <h2>Tra cứu trường</h2>
-              <p>
-                Lọc theo khu vực, bậc học và loại visa.
-              </p>
+              <h2>{t.lookupTitle}</h2>
+              <p>{t.lookupLead}</p>
             </div>
-            <form className="filters" aria-label="Bộ lọc trường">
+            <form className="filters" aria-label={t.filterLabel}>
               <label>
-                Khu vực
+                {t.region}
                 <select value={region} onChange={(event) => setRegion(event.target.value)}>
                   {regions.map((item) => (
-                    <option key={item}>{item}</option>
+                    <option key={item} value={item}>{optionLabel(t, item, t.cities)}</option>
                   ))}
                 </select>
               </label>
               <label>
-                Bậc học
+                {t.level}
                 <select value={level} onChange={(event) => setLevel(event.target.value)}>
                   {levels.map((item) => (
-                    <option key={item}>{item}</option>
+                    <option key={item} value={item}>{optionLabel(t, item, t.levels)}</option>
                   ))}
                 </select>
               </label>
               <label>
-                Loại visa
+                {t.visaType}
                 <select value={visa} onChange={(event) => setVisa(event.target.value)}>
                   {visas.map((item) => (
                     <option key={item} value={item}>
-                      {item === "Tất cả" ? item : `${item} · ${visaMeaning[item]}`}
+                      {item === "Tất cả" ? t.all : `${item} · ${t.visas[item]}`}
                     </option>
                   ))}
                 </select>
               </label>
             </form>
-            <p className="count" aria-live="polite">
-              {list.length} trường
-            </p>
+            <p className="count" aria-live="polite">{t.schoolCount(list.length)}</p>
             {list.length === 0 ? (
-              <p className="empty">
-                Không có trường khớp bộ lọc này. Chọn Tất cả ở cả ba mục để xem
-                lại danh sách.
-              </p>
+              <p className="empty">{t.emptyHome}</p>
             ) : (
               <ul className="cards">
                 {list.map((school) => (
                   <li key={school.id}>
-                    <p className="city">{school.city}</p>
-                    <h3>{school.name}</h3>
-                    <p className="korean" lang="ko">
-                      {school.korean}
-                    </p>
-                    <p className="meta">{school.levels.join(" · ")}</p>
-                    <p className="meta">
-                      {school.visas
-                        .map((code) => `${code} ${visaMeaning[code]}`)
-                        .join(" · ")}
-                    </p>
-                    <p className="ref">Thông tin tham khảo</p>
+                    <p className="city">{field(lang, school.city)}</p>
+                    <h3>{lang === "ko" ? school.korean : school.name}</h3>
+                    <p className="korean" lang={lang === "ko" ? "vi" : "ko"}>{lang === "ko" ? school.name : school.korean}</p>
+                    <p className="meta">{school.levels.map((item) => t.levels[item] || item).join(" · ")}</p>
+                    <p className="meta">{field(lang, school.fees)}</p>
+                    <p className="ref"><a href={`/truong#${school.id}`}>{t.details}</a></p>
                   </li>
                 ))}
               </ul>
@@ -784,29 +556,22 @@ export default function App() {
 
         <section className="voices" id="cam-nhan">
           <div className="wrap">
-            <p className="eyebrow">Cảm nhận học viên</p>
-            <h2>Đồng hành hôm nay, thành công ngày mai</h2>
-            <p className="offer-lead">
-              Những chia sẻ chân thực từ học viên đã và đang du học tại Hàn Quốc
-              cùng MADE FOR YOU VINA.
-            </p>
+            <p className="eyebrow">{t.voicesEyebrow}</p>
+            <h2>{t.voicesTitle}</h2>
+            <p className="offer-lead">{t.voicesLead}</p>
             <ul className="voice-grid">
-              {voices.map((item) => (
-                <li key={item.name}>
-                  <p className="quote">“{item.quote}”</p>
+              {t.voices.map(([quote, name, role, school]) => (
+                <li key={name}>
+                  <p className="quote">“{quote}”</p>
                   <div>
-                    <span className="voice-cap" aria-hidden="true">
-                      Học
-                    </span>
+                    <span className="voice-cap" aria-hidden="true">{t.studyCap}</span>
                     <p>
-                      <strong>{item.name}</strong>
-                      {item.role}
+                      <strong>{name}</strong>
+                      {role}
                       <br />
-                      {item.school}
+                      {school}
                     </p>
-                    <p className="stars" aria-label="5 sao">
-                      ★★★★★
-                    </p>
+                    <p className="stars" aria-label={t.fiveStars}>★★★★★</p>
                   </div>
                 </li>
               ))}
@@ -816,87 +581,71 @@ export default function App() {
 
         <section className="news" id="tin-tuc">
           <div className="wrap">
-            <p className="eyebrow">Tin tức và sự kiện</p>
-            <h2>Cập nhật thông tin du học Hàn Quốc</h2>
-            <p className="offer-lead">
-              Tin tức mới nhất, thông báo tuyển sinh, học bổng và các sự kiện
-              nổi bật từ MADE FOR YOU VINA.
-            </p>
+            <p className="eyebrow">{t.newsEyebrow}</p>
+            <h2>{t.newsTitle}</h2>
+            <p className="offer-lead">{t.newsLead}</p>
             <div className="news-grid">
               <article className="news-feature">
-                <a href={featuredNews.href}>
-                  <img src={featuredNews.image} alt={featuredNews.alt} />
-                  <span className="news-badge">Tin nổi bật</span>
+                <a href={featuredMeta.href}>
+                  <img src={featuredMeta.image} alt={t.featuredNews[2]} />
+                  <span className="news-badge">{t.featured}</span>
                   <div className="news-feature-copy">
-                    <h3>{featuredNews.title}</h3>
+                    <h3>{t.featuredNews[0]}</h3>
                     <p>
-                      <span>{featuredNews.date}</span>
-                      <span>{featuredNews.tag}</span>
+                      <span>{featuredMeta.date}</span>
+                      <span>{t.featuredNews[1]}</span>
                     </p>
                   </div>
                 </a>
               </article>
               <ul className="news-list">
-                {news.map((item) => (
-                  <li key={item.title}>
+                {newsMeta.map((item, index) => (
+                  <li key={item.href}>
                     <img src={item.image} alt="" />
                     <div>
-                      <h3>{item.title}</h3>
+                      <h3>{t.news[index][0]}</h3>
                       <p>
                         <span>{item.date}</span>
-                        <span>{item.tag}</span>
+                        <span>{t.news[index][1]}</span>
                       </p>
                     </div>
-                    <a href={item.href} aria-label={item.title}>
-                      →
-                    </a>
+                    <a href={item.href} aria-label={t.news[index][0]}>→</a>
                   </li>
                 ))}
               </ul>
             </div>
-            <a className="btn btn-line more-schools" href="/tin-tuc">
-              Xem tất cả tin tức
-            </a>
+            <a className="btn btn-line more-schools" href="/tin-tuc">{t.allNews}</a>
           </div>
         </section>
 
         <section className="consult" id="lien-he">
           <div className="wrap">
-            <p className="eyebrow">Đăng ký tư vấn</p>
-            <h2>Nhận lộ trình du học Hàn Quốc phù hợp nhất</h2>
-            <p className="offer-lead">
-              Để lại thông tin, đội ngũ tư vấn của MADE FOR YOU VINA sẽ liên hệ
-              với bạn trong thời gian sớm nhất.
-            </p>
+            <p className="eyebrow">{t.consultEyebrow}</p>
+            <h2>{t.consultTitle}</h2>
+            <p className="offer-lead">{t.consultLead}</p>
             <div className="consult-grid">
               <ul className="perks">
-                <li>
-                  <h3>Tư vấn 1:1 miễn phí</h3>
-                  <p>Đánh giá hồ sơ, tư vấn lộ trình phù hợp với năng lực và mục tiêu của bạn.</p>
-                </li>
-                <li>
-                  <h3>Lộ trình rõ ràng, minh bạch</h3>
-                  <p>Thông tin chi phí, thời gian, điều kiện được giải thích chi tiết, dễ hiểu.</p>
-                </li>
-                <li>
-                  <h3>Đồng hành trọn quá trình</h3>
-                  <p>Từ chuẩn bị hồ sơ, xin visa đến khi ổn định học tập tại Hàn Quốc.</p>
-                </li>
+                {t.perks.map(([title, text]) => (
+                  <li key={title}>
+                    <h3>{title}</h3>
+                    <p>{text}</p>
+                  </li>
+                ))}
               </ul>
-              <img src="/consult.jpg" alt="Hoa trắng trước mái cung điện ở Seoul" />
+              <img src="/consult.jpg" alt={t.consultAlt} />
               <ConsultForm />
             </div>
             <ul className="consult-facts">
               <li>
-                <strong>Địa chỉ</strong>
-                <span>Số 16, ngõ 48 Nguyễn Chánh, Yên Hòa, Cầu Giấy, Hà Nội</span>
+                <strong>{t.addressLabel}</strong>
+                <span>{t.address}</span>
               </li>
               <li>
-                <strong>Hotline</strong>
+                <strong>{t.hotline}</strong>
                 <a href={`tel:${PHONE}`}>{PHONE_LABEL}</a>
               </li>
               <li>
-                <strong>Email</strong>
+                <strong>{t.emailLabel}</strong>
                 <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
               </li>
             </ul>
@@ -915,57 +664,44 @@ export default function App() {
             <a className="footer-logo" href="/" aria-label="MADE FOR YOU VINA">
               <img src="/logo.png" alt="" />
             </a>
-            <p>
-              Đồng hành cùng học sinh Việt Nam trên hành trình du học Hàn Quốc
-              với dịch vụ tư vấn rõ ràng và tận tâm.
-            </p>
-            <a className="zalo-link" href={ZALO} target="_blank" rel="noreferrer">
-              Zalo
-            </a>
+            <p>{t.footerBlurb}</p>
+            <a className="zalo-link" href={ZALO} target="_blank" rel="noreferrer">Zalo</a>
           </div>
           <div>
-            <h2>Liên kết nhanh</h2>
+            <h2>{t.footerLinks}</h2>
             <ul>
-              <li><a href="/">Trang chủ</a></li>
-              <li><a href="/gioi-thieu">Giới thiệu</a></li>
-              <li><a href="/dich-vu">Dịch vụ</a></li>
-              <li><a href="/truong">Trường liên kết</a></li>
-              <li><a href="/tin-tuc">Tin tức và sự kiện</a></li>
-              <li><a href="/lien-he">Liên hệ</a></li>
+              {t.quick.map(([label, href]) => (
+                <li key={href}><a href={href}>{label}</a></li>
+              ))}
             </ul>
           </div>
           <div>
-            <h2>Dịch vụ nổi bật</h2>
+            <h2>{t.footerServices}</h2>
             <ul>
-              <li><a href="/dich-vu">Tư vấn du học Hàn Quốc</a></li>
-              <li><a href="/tieng-han">Đào tạo tiếng Hàn</a></li>
-              <li><a href="/ho-so">Hồ sơ và visa du học</a></li>
-              <li><a href="/vi-sao">Săn học bổng</a></li>
-              <li><a href="/tai-han-quoc">Hỗ trợ tại Hàn Quốc</a></li>
-              <li><a href="/sau-tot-nghiep">Định hướng tương lai</a></li>
+              {t.featuredLinks.map(([label, href]) => (
+                <li key={label}><a href={href}>{label}</a></li>
+              ))}
             </ul>
           </div>
           <div>
-            <h2>Thông tin liên hệ</h2>
+            <h2>{t.footerContact}</h2>
             <ul className="footer-contact">
-              <li>Số 16, ngõ 48 Nguyễn Chánh, Yên Hòa, Cầu Giấy, Hà Nội</li>
+              <li>{t.address}</li>
               <li><a href={`tel:${PHONE}`}>{PHONE_LABEL}</a></li>
               <li><a href={`mailto:${EMAIL}`}>{EMAIL}</a></li>
             </ul>
           </div>
         </div>
         <div className="wrap footer-bar">
-          <p>© 2026 MADE FOR YOU VINA. Tất cả quyền được bảo lưu.</p>
-          <p className="photo-credit">Ảnh khuôn viên: Yonsei — Thinkinglex; Korea — Mannaa mohamed, CC BY-SA 4.0; Hanyang — 최광모, CC BY-SA 4.0; Kookmin — hyolee2, CC BY-SA 3.0. Wikimedia Commons.</p>
+          <p>{t.copyright}</p>
+          <p className="photo-credit">{t.photoCredit}</p>
         </div>
       </footer>
 
-      <nav className="dock" aria-label="Liên hệ nhanh">
-        <a href={`tel:${PHONE}`}>Gọi</a>
-        <a href={ZALO} target="_blank" rel="noreferrer">
-          Zalo
-        </a>
-        <a href="/lien-he">Đăng ký</a>
+      <nav className="dock" aria-label={t.dockLabel}>
+        <a href={`tel:${PHONE}`}>{t.call}</a>
+        <a href={ZALO} target="_blank" rel="noreferrer">Zalo</a>
+        <a href="/lien-he">{t.signUp}</a>
       </nav>
     </>
   );

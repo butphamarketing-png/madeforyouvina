@@ -1,13 +1,17 @@
 import { useState } from "react";
+import { copy } from "./copy.js";
+import { useLang } from "./lang.jsx";
 import { saveLead } from "./supabase.js";
 
-const tracks = ["Học tiếng", "Cao đẳng", "Đại học"];
+const trackValues = ["Học tiếng", "Cao đẳng", "Đại học"];
 
 function digits(value) {
   return value.replace(/\D/g, "");
 }
 
 export default function ConsultForm() {
+  const { lang } = useLang();
+  const f = copy[lang].form;
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
   const [email, setEmail] = useState("");
@@ -35,10 +39,10 @@ export default function ConsultForm() {
   async function submit(event) {
     event.preventDefault();
     const next = {};
-    if (!name.trim()) next.name = "Nhập họ tên để công ty liên hệ.";
-    if (digits(phone).length < 9) next.phone = "Nhập số điện thoại để công ty gọi lại.";
-    if (email.trim() && !email.includes("@")) next.email = "Nhập email đúng định dạng, hoặc để trống.";
-    if (!track) next.track = "Chọn mong muốn du học của bạn.";
+    if (!name.trim()) next.name = f.errName;
+    if (digits(phone).length < 9) next.phone = f.errPhone;
+    if (email.trim() && !email.includes("@")) next.email = f.errEmail;
+    if (!track) next.track = f.errTrack;
     setErrors(next);
     setFormError("");
     if (Object.keys(next).length || sending) return;
@@ -47,7 +51,7 @@ export default function ConsultForm() {
       await saveLead({ name, phone, email, track, note });
       setSent(true);
     } catch {
-      setFormError("Chưa gửi được. Vui lòng gọi 0928 188 811 hoặc thử lại.");
+      setFormError(f.errSend);
     } finally {
       setSending(false);
     }
@@ -56,7 +60,7 @@ export default function ConsultForm() {
   if (sent) {
     return (
       <div className="sent" role="status">
-        <p>Đã nhận thông tin.</p>
+        <p>{f.sent}</p>
         <button
           type="button"
           className="btn btn-line"
@@ -71,7 +75,7 @@ export default function ConsultForm() {
             setSent(false);
           }}
         >
-          Nhập hồ sơ khác
+          {f.another}
         </button>
       </div>
     );
@@ -79,27 +83,27 @@ export default function ConsultForm() {
 
   return (
     <form className="form consult-form" onSubmit={submit} noValidate>
-      <h3>Đăng ký nhận tư vấn ngay</h3>
+      <h3>{f.heading}</h3>
       <div className="form-row">
         <label>
-          Họ và tên *
+          {f.name}
           <input
             value={name}
             onChange={(event) => update("name", event.target.value)}
             autoComplete="name"
-            placeholder="Nguyễn Văn An"
+            placeholder={f.namePh}
             aria-invalid={errors.name ? "true" : "false"}
           />
           {errors.name ? <span className="error">{errors.name}</span> : null}
         </label>
         <label>
-          Số điện thoại *
+          {f.phone}
           <input
             value={phone}
             onChange={(event) => update("phone", event.target.value)}
             autoComplete="tel"
             inputMode="tel"
-            placeholder="0912 345 678"
+            placeholder={f.phonePh}
             aria-invalid={errors.phone ? "true" : "false"}
           />
           {errors.phone ? <span className="error">{errors.phone}</span> : null}
@@ -107,43 +111,43 @@ export default function ConsultForm() {
       </div>
       <div className="form-row">
         <label>
-          Email
+          {f.email}
           <input
             value={email}
             onChange={(event) => update("email", event.target.value)}
             autoComplete="email"
-            placeholder="ban@email.com"
+            placeholder={f.emailPh}
             aria-invalid={errors.email ? "true" : "false"}
           />
           {errors.email ? <span className="error">{errors.email}</span> : null}
         </label>
         <label>
-          Mong muốn du học *
+          {f.track}
           <select
             value={track}
             onChange={(event) => update("track", event.target.value)}
             aria-invalid={errors.track ? "true" : "false"}
           >
-            <option value="">Chọn mong muốn</option>
-            {tracks.map((item) => (
-              <option key={item}>{item}</option>
+            <option value="">{f.choose}</option>
+            {trackValues.map((item) => (
+              <option key={item} value={item}>{f.tracks[item]}</option>
             ))}
           </select>
           {errors.track ? <span className="error">{errors.track}</span> : null}
         </label>
       </div>
       <label>
-        Nhu cầu của bạn (nếu có)
+        {f.note}
         <textarea
           value={note}
           onChange={(event) => update("note", event.target.value)}
           rows={3}
-          placeholder="Ngành học, kỳ nhập học, ngân sách"
+          placeholder={f.notePh}
         />
       </label>
       {formError ? <span className="error">{formError}</span> : null}
       <button className="btn btn-red" type="submit" disabled={sending}>
-        {sending ? "Đang gửi…" : "Gửi yêu cầu tư vấn"}
+        {sending ? f.sending : f.submit}
       </button>
     </form>
   );
