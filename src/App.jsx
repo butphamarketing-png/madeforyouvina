@@ -595,30 +595,30 @@ export default function App() {
           </div>
         </section>
 
-        <section className="section" id="gioi-thieu">
-          <div className="wrap about-grid">
+        <section className="about-showcase" id="gioi-thieu">
+          <div className="wrap about-showcase-grid">
             <div>
+              <p className="eyebrow">Về MADE FOR YOU VINA</p>
               <h2>Giới thiệu</h2>
-              <p className="lead">
+              <p>
                 Công ty TNHH MADE FOR YOU VINA được thành lập ngày 26 tháng 10
                 năm 2026, với khát vọng mở cánh cửa giáo dục quốc tế cho các bạn
                 trẻ Việt Nam.
               </p>
-              <address>
-                Số 16, ngõ 48 Nguyễn Chánh, Yên Hòa, Cầu Giấy, Hà Nội
-                <br />
-                <a href={`tel:${PHONE}`}>{PHONE_LABEL}</a>
-                <br />
-                <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
-              </address>
+              <p>
+                Với sứ mệnh đồng hành cùng học sinh, sinh viên trên hành trình du học
+                và phát triển tương lai, MADE FOR YOU VINA luôn nỗ lực mang đến những
+                giải pháp tư vấn chuyên nghiệp, minh bạch và hiệu quả.
+              </p>
               <p className="capital">Vốn điều lệ 1.000.000.000 đồng.</p>
+              <a className="btn btn-navy" href="/gioi-thieu">Tìm hiểu thêm →</a>
             </div>
-            <ul className="people">
+            <ul className="leader-cards">
               <li>
                 <img src="/thanh-tung.jpg" alt="Bùi Thanh Tùng" />
                 <div>
                   <h3>Bùi Thanh Tùng</h3>
-                  <p>Chủ tịch. Công tác tại Lãnh sự quán Việt Nam tại Hàn Quốc từ năm 1997.</p>
+                  <p>Chủ tịch. Chuyên gia Viện Đổi mới sáng tạo quốc gia NACENTECH và chuyên gia cấp cao Trung tâm Hỗ trợ khởi nghiệp quốc gia NSSC, Bộ Khoa học và Công nghệ.</p>
                 </div>
               </li>
               <li>

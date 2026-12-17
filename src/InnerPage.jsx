@@ -87,8 +87,7 @@ const articles = {
     imagePosition: "center 32%",
     paragraphs: [
       "Chủ tịch Bùi Thanh Tùng có buổi làm việc với các sở, ban, ngành tại Ủy ban nhân dân tỉnh Ninh Bình.",
-      "Ông công tác tại Lãnh sự quán Việt Nam tại Hàn Quốc từ năm 1997 đến nay, và từng giữ nhiều vai trò, vị trí trong lãnh sự quán.",
-      "Trong thời gian đó, ông hỗ trợ người Việt Nam tại Hàn Quốc, đặc biệt là du học sinh, sinh viên và người lao động.",
+      "Ông là chuyên gia của Viện Đổi mới sáng tạo quốc gia NACENTECH và chuyên gia cấp cao của Trung tâm Hỗ trợ khởi nghiệp quốc gia NSSC, thuộc Bộ Khoa học và Công nghệ.",
     ],
     gallery: [
       ["/ninhbinh-2.jpg", "Phát biểu tại buổi làm việc ở Ủy ban nhân dân tỉnh Ninh Bình"],
@@ -193,34 +192,50 @@ function Cards({ items }) {
   );
 }
 
+const schoolPhoto = {
+  yonsei: "/yonsei.jpg",
+  korea: "/korea.jpg",
+  hanyang: "/hanyang.jpg",
+  khu: "/news-featured.jpg",
+  kookmin: "/kookmin.jpg",
+};
+
 function SchoolSearch() {
   const [region, setRegion] = useState("Tất cả");
   const [level, setLevel] = useState("Tất cả");
   const [visa, setVisa] = useState("Tất cả");
+  const [applied, setApplied] = useState({ region: "Tất cả", level: "Tất cả", visa: "Tất cả" });
+  const [openId, setOpenId] = useState("");
   const list = schools.filter((school) => {
-    if (region !== "Tất cả" && school.city !== region) return false;
-    if (level !== "Tất cả" && !school.levels.includes(level)) return false;
-    if (visa !== "Tất cả" && !school.visas.includes(visa)) return false;
+    if (applied.region !== "Tất cả" && school.city !== applied.region) return false;
+    if (applied.level !== "Tất cả" && !school.levels.includes(applied.level)) return false;
+    if (applied.visa !== "Tất cả" && !school.visas.includes(applied.visa)) return false;
     return true;
   });
 
+  function search(event) {
+    event.preventDefault();
+    setApplied({ region, level, visa });
+    setOpenId("");
+  }
+
   return (
     <>
-      <form className="filters" aria-label="Bộ lọc trường">
+      <form className="lookup-bar" onSubmit={search}>
         <label>
-          Khu vực
+          <span>Khu vực</span>
           <select value={region} onChange={(event) => setRegion(event.target.value)}>
             {regions.map((item) => <option key={item}>{item}</option>)}
           </select>
         </label>
         <label>
-          Bậc học
+          <span>Bậc học</span>
           <select value={level} onChange={(event) => setLevel(event.target.value)}>
             {levels.map((item) => <option key={item}>{item}</option>)}
           </select>
         </label>
         <label>
-          Loại visa
+          <span>Loại visa</span>
           <select value={visa} onChange={(event) => setVisa(event.target.value)}>
             {visas.map((item) => (
               <option key={item} value={item}>
@@ -229,20 +244,34 @@ function SchoolSearch() {
             ))}
           </select>
         </label>
+        <button className="btn btn-red" type="submit">Tìm kiếm</button>
       </form>
-      <p className="count" aria-live="polite">{list.length} trường</p>
+      <p className="lookup-count" aria-live="polite">{list.length} trường được tìm thấy</p>
       {list.length === 0 ? (
-        <p className="empty">Không có trường khớp bộ lọc này. Chọn Tất cả ở cả ba mục để xem lại danh sách.</p>
+        <p className="empty">Không có trường khớp bộ lọc này. Chọn Tất cả ở cả ba mục rồi bấm Tìm kiếm.</p>
       ) : (
-        <ul className="cards">
+        <ul className="lookup-grid">
           {list.map((school) => (
             <li key={school.id}>
-              <p className="city">{school.city}</p>
-              <h3>{school.name}</h3>
-              <p className="korean" lang="ko">{school.korean}</p>
-              <p className="meta">{school.levels.join(" · ")}</p>
-              <p className="meta">{school.visas.map((code) => `${code} ${visaMeaning[code]}`).join(" · ")}</p>
-              <p className="ref">Thông tin tham khảo</p>
+              {schoolPhoto[school.id] ? (
+                <img src={schoolPhoto[school.id]} alt="" />
+              ) : (
+                <span className="lookup-mark" aria-hidden="true">{school.name.split(" ").map((word) => word[0]).slice(0, 2).join("")}</span>
+              )}
+              <div>
+                <h2>{school.name}</h2>
+                <p lang="ko">{school.korean}</p>
+                <p>{school.city}</p>
+                <p>{school.levels.join(" · ")}</p>
+                <p className="lookup-visas">{school.visas.map((code) => `${code} ${visaMeaning[code]}`).join(" · ")}</p>
+                <button
+                  type="button"
+                  onClick={() => setOpenId(openId === school.id ? "" : school.id)}
+                >
+                  {openId === school.id ? "Thu gọn" : "Xem chi tiết →"}
+                </button>
+                {openId === school.id ? <p className="ref">Thông tin tham khảo. Chưa có trang hồ sơ riêng của trường.</p> : null}
+              </div>
             </li>
           ))}
         </ul>
@@ -269,7 +298,7 @@ export default function InnerPage({ path }) {
               <figcaption>
                 <strong>Bùi Thanh Tùng</strong>
                 <span>Chủ tịch</span>
-                <p>Công tác tại Lãnh sự quán Việt Nam tại Hàn Quốc từ năm 1997 đến nay. Ông từng giữ nhiều vai trò và vị trí trong lãnh sự quán, hỗ trợ người Việt Nam tại Hàn Quốc, đặc biệt là du học sinh, sinh viên và người lao động.</p>
+                <p>Chuyên gia Viện Đổi mới sáng tạo quốc gia NACENTECH và chuyên gia cấp cao Trung tâm Hỗ trợ khởi nghiệp quốc gia NSSC, Bộ Khoa học và Công nghệ.</p>
               </figcaption>
             </figure>
             <figure>
@@ -397,23 +426,17 @@ export default function InnerPage({ path }) {
 
   if (path === "/truong") {
     return (
-      <Frame kicker="Công cụ" title="Tra cứu trường" lead="Lọc theo khu vực, bậc học và loại visa. Mỗi thẻ ghi thông tin tham khảo.">
-        <ul className="page-cards">
-          {[
-            ["/kookmin.jpg", "Đại học Kookmin"],
-            ["/hanyang.jpg", "Đại học Hanyang"],
-            ["/yonsei.jpg", "Đại học Yonsei"],
-            ["/korea.jpg", "Đại học Korea"],
-          ].map(([src, name]) => (
-            <li key={name}>
-              <img src={src} alt={name} />
-              <h2>{name}</h2>
-              <p>Seoul</p>
-            </li>
-          ))}
-        </ul>
-        <SchoolSearch />
-      </Frame>
+      <article className="lookup-page">
+        <div className="lookup-hero">
+          <div className="wrap">
+            <h1>Tra cứu trường</h1>
+            <p>Khám phá danh sách các trường đại học, cao đẳng uy tín tại Hàn Quốc</p>
+          </div>
+        </div>
+        <div className="wrap lookup-body">
+          <SchoolSearch />
+        </div>
+      </article>
     );
   }
 
