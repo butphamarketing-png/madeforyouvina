@@ -5,7 +5,8 @@ const LangContext = createContext(null);
 export function LangProvider({ children }) {
   const [lang, setLang] = useState(() => {
     try {
-      return localStorage.getItem("m4u-lang") === "ko" ? "ko" : "vi";
+      const saved = localStorage.getItem("dilab-lang") || localStorage.getItem("m4u-lang");
+      return saved === "ko" ? "ko" : "vi";
     } catch {
       return "vi";
     }
@@ -14,7 +15,7 @@ export function LangProvider({ children }) {
   useEffect(() => {
     document.documentElement.lang = lang;
     try {
-      localStorage.setItem("m4u-lang", lang);
+      localStorage.setItem("dilab-lang", lang);
     } catch {
       /* private mode */
     }

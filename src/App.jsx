@@ -258,7 +258,7 @@ export default function App() {
   useEffect(() => {
     document.title = path === "/"
       ? t.homeTitle
-      : `${pageTitle(lang, path) || t.notFoundTitle} — MADE FOR YOU VINA`;
+      : `${pageTitle(lang, path) || t.notFoundTitle} — DILAB`;
     const meta = document.querySelector('meta[name="description"]');
     if (meta) meta.setAttribute("content", t.meta);
   }, [path, lang, t]);
@@ -311,8 +311,12 @@ export default function App() {
           </div>
         </div>
         <div className="wrap header-bar">
-          <a className="brand" href="/" aria-label="MADE FOR YOU VINA">
-            <img src="/logo.png" alt="" />
+          <a className="brand" href="/" aria-label="DILAB">
+            <img src="/logo-mark.png" alt="" />
+            <span className="brand-text">
+              <strong>DILAB</strong>
+              <small>Education</small>
+            </span>
           </a>
           <span className="logo-rule" aria-hidden="true" />
           <nav id="site-nav" className={menuOpen ? "nav is-open" : "nav"} aria-label={t.navLabel} onClick={() => setMenuOpen(false)}>
@@ -661,7 +665,7 @@ export default function App() {
         <div className="footer-sky" aria-hidden="true" />
         <div className="wrap footer-grid">
           <div>
-            <a className="footer-logo" href="/" aria-label="MADE FOR YOU VINA">
+            <a className="footer-logo" href="/" aria-label="DILAB">
               <img src="/logo.png" alt="" />
             </a>
             <p>{t.footerBlurb}</p>
