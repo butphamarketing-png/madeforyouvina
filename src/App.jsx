@@ -3,7 +3,8 @@ import ConsultForm from "./ConsultForm.jsx";
 import { copy, pageTitle } from "./copy.js";
 import InnerPage from "./InnerPage.jsx";
 import { useLang } from "./lang.jsx";
-import { field, levels, regions, schools, visas } from "./schools.js";
+import { field, levels, ranks, regions, schools, visas } from "./schools.js";
+import { staff } from "./staff.js";
 
 const PHONE = "0928188811";
 const PHONE_LABEL = "0928 188 811";
@@ -19,11 +20,11 @@ const featuredMeta = {
 };
 
 const newsMeta = [
+  { date: "17/12/2026", image: "/news/safezone-1.jpg", href: "/tin-tuc/safezone-2026" },
   { date: "16/12/2026", image: "/ninhbinh-1.jpg", href: "/tin-tuc/lam-viec-ninh-binh" },
   { date: "13/12/2026", image: "/techfest-1.jpg", href: "/tin-tuc/techfest-2026" },
   { date: "10/12/2026", image: "/news-scholarship.jpg", href: "/tin-tuc/hoc-bong-2026" },
   { date: "08/12/2026", image: "/news-visa.jpg", href: "/tin-tuc/visa-2026" },
-  { date: "05/12/2026", image: "/news-event.jpg", href: "/tin-tuc/su-kien-tphcm" },
 ];
 
 const slides = [
@@ -268,8 +269,8 @@ export default function App() {
   }, [path]);
 
   useEffect(() => {
-    if (path === "/" && window.location.hash) {
-      document.querySelector(window.location.hash)?.scrollIntoView();
+    if (window.location.hash) {
+      window.setTimeout(() => document.querySelector(window.location.hash)?.scrollIntoView(), 50);
     } else if (path !== "/") {
       window.scrollTo(0, 0);
     }
@@ -416,20 +417,15 @@ export default function App() {
               <a className="btn btn-navy" href="/gioi-thieu">{t.learnMoreArrow}</a>
             </div>
             <ul className="leader-cards">
-              <li>
-                <img src="/thanh-tung.jpg" alt="Bùi Thanh Tùng" />
-                <div>
-                  <h3>Bùi Thanh Tùng</h3>
-                  <p>{t.chairman}</p>
-                </div>
-              </li>
-              <li>
-                <img src="/hai-anh.jpg" alt="Nguyễn Thị Hải Anh" />
-                <div>
-                  <h3>Nguyễn Thị Hải Anh</h3>
-                  <p>{t.director}</p>
-                </div>
-              </li>
+              {staff.map((person) => (
+                <li key={person.id}>
+                  <img src={person.image} alt={person.name} />
+                  <div>
+                    <h3>{person.name}</h3>
+                    <p>{field(lang, person.role)}</p>
+                  </div>
+                </li>
+              ))}
             </ul>
           </div>
         </section>
@@ -504,6 +500,30 @@ export default function App() {
 
         <PartnerRail />
 
+        <section className="japan-band" id="du-hoc-nhat">
+          <div className="wrap japan-band-grid">
+            <img src="/japan/hero.jpg" alt={t.japan.alt} />
+            <div>
+              <p className="eyebrow">{t.japanHomeEyebrow}</p>
+              <h2>{t.japanHomeTitle}</h2>
+              <p className="offer-lead">{t.japanHomeLead}</p>
+              <a className="btn btn-red" href="/du-hoc-nhat">{t.japanHomeCta}</a>
+            </div>
+          </div>
+        </section>
+
+        <section className="sim-band" id="sim-kt">
+          <div className="wrap">
+            <p className="eyebrow">{t.simHomeEyebrow}</p>
+            <h2>{t.simHomeTitle}</h2>
+            <p className="offer-lead">{t.simHomeLead}</p>
+            <div className="actions">
+              <a className="btn btn-red" href="/sim-kt">{t.simHomeCta}</a>
+              <a className="btn btn-line" href="https://m4u-vn.com" target="_blank" rel="noreferrer">{t.sim.register}</a>
+            </div>
+          </div>
+        </section>
+
         <section className="section section-line" id="danh-sach">
           <div className="wrap">
             <div className="section-head">
@@ -545,10 +565,11 @@ export default function App() {
               <ul className="cards">
                 {list.map((school) => (
                   <li key={school.id}>
-                    <p className="city">{field(lang, school.city)}</p>
+                    {school.image ? <img className="card-photo" src={school.image} alt="" /> : null}
+                    <p className="city">{field(lang, school.city)}{ranks[school.id] ? ` · ${ranks[school.id]}` : ""}</p>
                     <h3>{lang === "ko" ? school.korean : school.name}</h3>
                     <p className="korean" lang={lang === "ko" ? "vi" : "ko"}>{lang === "ko" ? school.name : school.korean}</p>
-                    <p className="meta">{school.levels.map((item) => t.levels[item] || item).join(" · ")}</p>
+                    <p className="meta">{school.visas.join(" · ")} · {school.levels.map((item) => t.levels[item] || item).join(" · ")}</p>
                     <p className="meta">{field(lang, school.fees)}</p>
                     <p className="ref"><a href={`/truong#${school.id}`}>{t.details}</a></p>
                   </li>

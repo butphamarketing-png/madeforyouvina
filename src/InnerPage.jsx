@@ -2,7 +2,9 @@ import { useState } from "react";
 import ConsultForm from "./ConsultForm.jsx";
 import { copy } from "./copy.js";
 import { useLang } from "./lang.jsx";
-import { field, levels, regions, schools, visas } from "./schools.js";
+import { japanRegions, japanSchools } from "./japanSchools.js";
+import { field, levels, ranks, regions, schools, visas } from "./schools.js";
+import { staff } from "./staff.js";
 
 const PHONE = "0928188811";
 const PHONE_LABEL = "0928 188 811";
@@ -11,6 +13,7 @@ const ZALO = "https://zalo.me/0928188811";
 
 const pageNewsMeta = [
   ["10/06/2026", "/kyket-1.jpg", "/tin-tuc/ky-ket-nacentech"],
+  ["17/12/2026", "/news/safezone-1.jpg", "/tin-tuc/safezone-2026"],
   ["16/12/2026", "/ninhbinh-1.jpg", "/tin-tuc/lam-viec-ninh-binh"],
   ["13/12/2026", "/techfest-1.jpg", "/tin-tuc/techfest-2026"],
   ["12/12/2026", "/news-featured.jpg", "/tin-tuc/du-hoc-2026"],
@@ -24,6 +27,11 @@ const articleMeta = {
     image: "/kyket-1.jpg",
     imagePosition: "center 40%",
     gallery: ["/kyket-2.png", "/kyket-3.jpg", "/kyket-4.png"],
+  },
+  "/tin-tuc/safezone-2026": {
+    image: "/news/safezone-1.jpg",
+    imagePosition: "center 40%",
+    gallery: ["/news/safezone-2.jpg", "/techfest-1.jpg"],
   },
   "/tin-tuc/lam-viec-ninh-binh": {
     image: "/ninhbinh-1.jpg",
@@ -94,6 +102,48 @@ function Cards({ items }) {
   );
 }
 
+function JapanSchoolList() {
+  const { lang } = useLang();
+  const t = copy[lang];
+  const japan = t.japan;
+  const [region, setRegion] = useState("Tất cả");
+  const list = japanSchools.filter((school) => region === "Tất cả" || school.region === region);
+
+  return (
+    <div id="truong-nhat" className="japan-schools">
+      <h2 className="page-sub">{japan.schoolsTitle}</h2>
+      <p>{japan.schoolsLead}</p>
+      <form className="filters" aria-label={japan.schoolsTitle}>
+        <label>
+          {t.region}
+          <select value={region} onChange={(event) => setRegion(event.target.value)}>
+            {japanRegions.map((item) => (
+              <option key={item} value={item}>{item === "Tất cả" ? t.all : item}</option>
+            ))}
+          </select>
+        </label>
+      </form>
+      <ul className="lookup-grid">
+        {list.map((school) => (
+          <li key={school.id} id={school.id}>
+            <img src={school.image} alt="" />
+            <div>
+              <h2>{school.name}</h2>
+              <p lang="ja">{school.japanese}</p>
+              <p className="lookup-visas">{field(lang, school.city)}</p>
+              <dl className="school-facts">
+                <dt>{t.factIntakes}</dt><dd>{field(lang, school.intakes)}</dd>
+                <dt>{t.factFees}</dt><dd>{field(lang, school.fees)}</dd>
+                <dt>{t.factNote}</dt><dd>{field(lang, school.note)}</dd>
+              </dl>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
 function SchoolSearch() {
   const { lang } = useLang();
   const t = copy[lang];
@@ -155,7 +205,7 @@ function SchoolSearch() {
               <div>
                 <h2>{lang === "ko" ? school.korean : school.name}</h2>
                 <p lang={lang === "ko" ? "vi" : "ko"}>{lang === "ko" ? school.name : school.korean}</p>
-                <p className="lookup-visas">{school.visas.map((code) => `${code} ${t.visas[code]}`).join(" · ")}</p>
+                <p className="lookup-visas">{ranks[school.id] ? `${ranks[school.id]} · ` : ""}{school.visas.map((code) => `${code} ${t.visas[code]}`).join(" · ")}</p>
                 <dl className="school-facts">
                   <dt>{t.factType}</dt><dd>{field(lang, school.type)}{school.founded ? ` · ${school.founded}` : ""}</dd>
                   <dt>{t.region}</dt><dd>{field(lang, school.city)}</dd>
@@ -186,22 +236,17 @@ export default function InnerPage({ path }) {
           <p>
             {about.story} {t.hotline} <a href={`tel:${PHONE}`}>{PHONE_LABEL}</a>. {t.emailLabel} <a href={`mailto:${EMAIL}`}>{EMAIL}</a>.
           </p>
-          <div className="leaders">
-            <figure>
-              <img src="/thanh-tung.jpg" alt={about.chairmanAlt} />
-              <figcaption>
-                <strong>Bùi Thanh Tùng</strong>
-                <span>{about.chairmanRole}</span>
-                <p>{about.chairmanBio}</p>
-              </figcaption>
-            </figure>
-            <figure>
-              <img src="/hai-anh.jpg" alt={about.directorAlt} />
-              <figcaption>
-                <strong>Nguyễn Thị Hải Anh</strong>
-                <span>{about.directorRole}</span>
-              </figcaption>
-            </figure>
+          <div className="leaders leaders-team">
+            {staff.map((person) => (
+              <figure key={person.id}>
+                <img src={person.image} alt={person.name} />
+                <figcaption>
+                  <strong>{person.name}</strong>
+                  <span>{field(lang, person.role)}</span>
+                  {field(lang, person.bio) ? <p>{field(lang, person.bio)}</p> : null}
+                </figcaption>
+              </figure>
+            ))}
           </div>
           <div className="story-block">
             <div>
@@ -376,10 +421,38 @@ export default function InnerPage({ path }) {
   if (path === "/du-hoc-nhat") {
     const japan = t.japan;
     return (
-      <Frame kicker={japan.kicker} title={japan.title} lead={japan.lead} image="/intro.jpg" imageAlt={t.introAlt}>
+      <Frame kicker={japan.kicker} title={japan.title} lead={japan.lead} image="/japan/hero.jpg" imageAlt={japan.alt}>
         <Cards items={japan.cards} />
+        <h2 className="page-sub">{japan.conditionsTitle}</h2>
+        <Cards items={japan.conditions} />
         <Cards items={japan.steps} />
+        <JapanSchoolList />
         <p>{japan.note}</p>
+      </Frame>
+    );
+  }
+
+  if (path === "/sim-kt") {
+    const sim = t.sim;
+    return (
+      <Frame kicker={sim.kicker} title={sim.title} lead={sim.lead}>
+        <p className="sim-highlight">{sim.highlight}</p>
+        <div className="sim-register">
+          <h2>{sim.register}</h2>
+          <p>{sim.registerLead}</p>
+          <a className="btn btn-red" href="https://m4u-vn.com" target="_blank" rel="noreferrer">{sim.register}</a>
+        </div>
+        <h2 className="page-sub">{sim.planTitle} · {sim.planPrice}</h2>
+        <ul className="plain-list">
+          {sim.planPoints.map((item) => <li key={item}>{item}</li>)}
+        </ul>
+        <Cards items={sim.visas} />
+        <h2 className="page-sub">{sim.loanTitle}</h2>
+        <ul className="plain-list">
+          {sim.loanPoints.map((item) => <li key={item}>{item}</li>)}
+        </ul>
+        <p>{sim.phoneNote}</p>
+        <p>{sim.note}</p>
       </Frame>
     );
   }
@@ -399,6 +472,13 @@ export default function InnerPage({ path }) {
     return (
       <Frame kicker={article.kicker} title={article.title} image={meta.image} imageAlt={article.imageAlt} imagePosition={meta.imagePosition}>
         {article.paragraphs.map((text) => <p key={text}>{text}</p>)}
+        {article.links ? (
+          <p className="article-links">
+            {article.links.map(([label, href]) => (
+              <a key={href} href={href} target="_blank" rel="noreferrer">{label}</a>
+            ))}
+          </p>
+        ) : null}
         {meta.gallery ? (
           <div className="article-gallery">
             {meta.gallery.map((src, index) => (

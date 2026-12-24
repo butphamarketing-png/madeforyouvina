@@ -531,7 +531,6 @@ export const schools = [
   {
     id: "nambu",
     name: "Đại học Nambu",
-    image: "/schools/nambu.jpg",
     korean: "남부대학교",
     region: "Gwangju",
     city: ["Gwangsan-gu, Gwangju", "광주 광산구"],
@@ -643,7 +642,6 @@ export const schools = [
   {
     id: "dist",
     name: "Cao đẳng Khoa học kỹ thuật Daejeon",
-    image: "/schools/dist.jpg",
     korean: "대전과학기술대학교",
     region: "Daejeon",
     city: ["Daejeon", "대전"],
@@ -737,6 +735,18 @@ export const schools = [
     visas: ["D-2-2", "D-4-1", "D-2-6"],
   },
 ];
+
+export const ranks = {
+  snu: "TOP 1", yonsei: "TOP 1", hanyang: "TOP 1", sookmyung: "TOP 1", chungang: "TOP 1",
+  sunmoon: "TOP 1", kyungsung: "TOP 1", bufs: "TOP 1", joongbu: "TOP 1", ulsan: "TOP 1",
+  chungbuk: "TOP 2", dongshin: "TOP 2", mokwon: "TOP 2", hannam: "TOP 2", gachon: "TOP 2",
+  chosun: "TOP 2", silla: "TOP 2", uiduk: "TOP 2", seoultech: "TOP 2", donga: "TOP 2",
+  pyeongtaek: "TOP 2", kyonggi: "TOP 2", catholic: "TOP 2", kyungil: "TOP 2", gimcheon: "TOP 2",
+  gwangju: "TOP 2", tongmyong: "TOP 2",
+  bist: "TOP 3", seojeong: "TOP 3", tukorea: "TOP 3", nambu: "TOP 3", naju: "TOP 3",
+  songwon: "TOP 3", taegu: "TOP 3", kunjang: "TOP 3", chungcheong: "TOP 3", doowon: "TOP 3",
+  dist: "TOP 3", bwc: "TOP 3", kyungmin: "TOP 3", jeonju: "TOP 3", hosan: "TOP 3", sangmyung: "TOP 3",
+};
 
 export const regions = ["Tất cả", "Seoul", "Busan", "Daegu", "Incheon", "Daejeon", "Gwangju", "Gyeonggi", "Chungcheong", "Jeolla", "Gyeongsang"];
 export const levels = ["Tất cả", "Học tiếng", "Cao đẳng", "Đại học"];

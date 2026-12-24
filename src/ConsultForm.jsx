@@ -3,7 +3,7 @@ import { copy } from "./copy.js";
 import { useLang } from "./lang.jsx";
 import { saveLead } from "./supabase.js";
 
-const trackValues = ["Học tiếng", "Cao đẳng", "Đại học"];
+const trackValues = ["Du học Hàn Quốc", "Du học Nhật Bản", "Học tiếng", "Cao đẳng", "Đại học", "SIM KT"];
 
 function digits(value) {
   return value.replace(/\D/g, "");

@@ -1073,6 +1073,14 @@ select:focus, input:focus, a:focus-visible, button:focus-visible {
   padding: 18px 18px 16px;
 }
 
+.card-photo {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+  border-radius: 12px;
+  margin-bottom: 12px;
+}
+
 .city { color: var(--red); font-size: 0.92rem; }
 
 .korean {
@@ -1147,6 +1155,10 @@ address a { color: var(--red); }
   gap: 16px;
   margin-top: 8px;
 }
+
+.leaders-team { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+.leaders-team img { height: 280px; }
 
 .leaders figure {
   margin: 0;
@@ -1579,9 +1591,8 @@ section { scroll-margin-top: 132px; }
 
 .about-showcase-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(280px, 0.85fr);
-  gap: 36px;
-  align-items: center;
+  grid-template-columns: 1fr;
+  gap: 28px;
 }
 
 .about-showcase h2 {
@@ -1596,7 +1607,7 @@ section { scroll-margin-top: 132px; }
 
 .about-showcase .btn { margin-top: 22px; }
 
-.leader-cards { list-style: none; padding: 0; margin: 0; display: grid; gap: 16px; }
+.leader-cards { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
 
 .leader-cards li {
   display: grid;
@@ -1688,7 +1699,7 @@ section { scroll-margin-top: 132px; }
 
 .lookup-grid li {
   display: grid;
-  grid-template-columns: 148px minmax(0, 1fr);
+  grid-template-columns: 220px minmax(0, 1fr);
   gap: 16px;
   padding: 16px;
   background: #fff;
@@ -1698,11 +1709,13 @@ section { scroll-margin-top: 132px; }
 }
 
 .lookup-grid img, .lookup-mark {
-  width: 148px;
-  height: 148px;
+  width: 220px;
+  height: 160px;
   border-radius: 12px;
   object-fit: cover;
 }
+
+.lookup-grid li { grid-template-columns: 220px minmax(0, 1fr); }
 
 .school-facts {
   display: grid;
@@ -1760,3 +1773,52 @@ section { scroll-margin-top: 132px; }
   font-weight: 700;
 }
 .lang-switch button.is-on { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
+
+.japan-band, .sim-band { padding: 56px 0; }
+.japan-band { background: #fff; }
+.sim-band { background: #f3f7fd; text-align: center; }
+.sim-band h2, .japan-band h2 { margin-top: 8px; color: #12315f; }
+.japan-band-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: 28px;
+  align-items: center;
+}
+.japan-band img {
+  width: 100%;
+  height: 320px;
+  object-fit: cover;
+  border-radius: 18px;
+}
+.japan-band .btn, .sim-band .actions { margin-top: 18px; }
+.sim-band .actions { justify-content: center; }
+.page-sub { margin: 22px 0 12px; color: #12315f; font-size: clamp(1.35rem, 2vw, 1.8rem); }
+.sim-highlight {
+  margin: 8px 0 18px;
+  padding: 16px 18px;
+  background: #fff4e8;
+  border-left: 4px solid #d90825;
+  color: #12315f;
+  font-weight: 700;
+}
+.sim-register {
+  margin: 8px 0 22px;
+  padding: 20px;
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 8px 22px rgba(18, 49, 95, 0.08);
+}
+.sim-register h2 { color: #12315f; font-size: 1.3rem; }
+.sim-register p { margin: 8px 0 14px; color: var(--muted); }
+.plain-list { margin: 0 0 16px; padding-left: 1.2rem; color: var(--muted); }
+.plain-list li { margin-top: 8px; }
+.article-links { display: flex; flex-wrap: wrap; gap: 12px; }
+.article-links a { color: #d90825; font-weight: 700; }
+.japan-schools { margin-top: 12px; }
+.japan-schools .filters { margin: 14px 0; }
+.japan-schools .lookup-grid img { object-position: center 40%; }
+
+@media (max-width: 900px) {
+  .leader-cards, .leaders-team, .japan-band-grid { grid-template-columns: 1fr; }
+  .japan-band img { height: 220px; }
+}
