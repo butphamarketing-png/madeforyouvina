@@ -200,7 +200,7 @@ const vi = {
     ["Hỗ trợ tại Hàn Quốc", "/tai-han-quoc"],
   ],
   copyright: "© 2026 DILAB. Công ty TNHH Thương mại và Công nghệ D.I.LAB. Tất cả quyền được bảo lưu.",
-  photoCredit: "Ảnh khuôn viên và khu vực: Yonsei — Thinkinglex; Korea — Mannaa mohamed, CC BY-SA 4.0; Hanyang — 최광모, CC BY-SA 4.0; Kookmin — hyolee2, CC BY-SA 3.0; Ulsan College và ảnh thành phố Nhật Bản từ Wikimedia Commons.",
+  photoCredit: "Ảnh khuôn viên và khu vực: Yonsei — Thinkinglex; Korea — Mannaa mohamed, CC BY-SA 4.0; Hanyang — 최광모, CC BY-SA 4.0; Kookmin — hyolee2, CC BY-SA 3.0; Chungbuk — Daeya79, CC BY-SA 3.0; Nambu, KIT, Songwon và một số trường Nhật từ trang trường; DIST từ trang du lịch quận Seo-gu, Daejeon; Naju từ ảnh tòa nhà chính; Ulsan College và ảnh thành phố Nhật Bản từ Wikimedia Commons.",
   form: {
     name: "Họ và tên *",
     phone: "Số điện thoại *",
@@ -311,8 +311,8 @@ const vi = {
       ["9. Xuất cảnh", "Đặt vé, nhập cảnh và nhập học tại trường."],
     ],
     schoolsTitle: "Trường Nhật ngữ tham khảo theo khu vực",
-    schoolsLead: "Danh sách tham khảo theo thành phố, kèm ảnh khu vực, kỳ tuyển và học phí năm đầu khi trường đã công bố. DILAB đối chiếu trường còn nhận hồ sơ, học phí và ký túc khi xem từng bạn.",
-    note: "Điều kiện và học phí đổi theo trường và kỳ. Ảnh trên thẻ là ảnh khu vực, không phải ảnh khuôn viên từng trường. Gọi 0928 188 811 hoặc gửi mẫu tư vấn để được đối chiếu hồ sơ du học Nhật.",
+    schoolsLead: "Danh sách tham khảo theo thành phố, kèm ảnh trường khi trường đã công bố, kỳ tuyển và học phí năm đầu. DILAB đối chiếu trường còn nhận hồ sơ, học phí và ký túc khi xem từng bạn.",
+    note: "Điều kiện và học phí đổi theo trường và kỳ. Thẻ có ảnh trường dùng ảnh do trường công bố; thẻ còn lại dùng ảnh khu vực. Gọi 0928 188 811 hoặc gửi mẫu tư vấn để được đối chiếu hồ sơ du học Nhật.",
   },
   sim: {
     kicker: "SIM KT 5G",
@@ -732,7 +732,7 @@ const ko = {
     ["한국 현지 지원", "/tai-han-quoc"],
   ],
   copyright: "© 2026 DILAB. 주식회사 D.I.LAB. 모든 권리 보유.",
-  photoCredit: "캠퍼스·지역 사진: Yonsei — Thinkinglex; Korea — Mannaa mohamed, CC BY-SA 4.0; Hanyang — 최광모, CC BY-SA 4.0; Kookmin — hyolee2, CC BY-SA 3.0; 울산과학대학교와 일본 도시 사진은 Wikimedia Commons.",
+  photoCredit: "캠퍼스·지역 사진: Yonsei — Thinkinglex; Korea — Mannaa mohamed, CC BY-SA 4.0; Hanyang — 최광모, CC BY-SA 4.0; Kookmin — hyolee2, CC BY-SA 3.0; 충북대 — Daeya79, CC BY-SA 3.0; 남부대, 경남정보대, 송원대와 일부 일본 학교는 학교 공개 사진; 대전과학기술대는 대전 서구 관광 사진; 나주대는 본관 사진; 울산과학대학교와 일본 도시 사진은 Wikimedia Commons.",
   form: {
     name: "이름 *",
     phone: "전화번호 *",
@@ -843,8 +843,8 @@ const ko = {
       ["9. 출국", "항공편을 잡고 입국한 뒤 학교에 등록합니다."],
     ],
     schoolsTitle: "지역별 참고 일본어 학교",
-    schoolsLead: "도시별 참고 목록입니다. 지역 사진, 모집 학기, 공개된 첫해 학비를 함께 봅니다. 아직 받는 학교, 학비, 기숙사는 서류마다 대조합니다.",
-    note: "조건과 학비는 학교와 학기마다 다릅니다. 카드 사진은 지역 사진이며 각 학교 캠퍼스 사진이 아닙니다. 0928 188 811로 전화하거나 상담 양식을 보내 주세요.",
+    schoolsLead: "도시별 참고 목록입니다. 학교가 공개한 사진이 있으면 그 사진을, 모집 학기, 공개된 첫해 학비를 함께 봅니다. 아직 받는 학교, 학비, 기숙사는 서류마다 대조합니다.",
+    note: "조건과 학비는 학교와 학기마다 다릅니다. 학교 사진이 있는 카드는 학교가 공개한 사진이고, 나머지는 지역 사진입니다. 0928 188 811로 전화하거나 상담 양식을 보내 주세요.",
   },
   sim: {
     kicker: "KT 5G 유심",

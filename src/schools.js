@@ -531,6 +531,7 @@ export const schools = [
   {
     id: "nambu",
     name: "Đại học Nambu",
+    image: "/schools/nambu.jpg",
     korean: "남부대학교",
     region: "Gwangju",
     city: ["Gwangsan-gu, Gwangju", "광주 광산구"],
@@ -642,6 +643,7 @@ export const schools = [
   {
     id: "dist",
     name: "Cao đẳng Khoa học kỹ thuật Daejeon",
+    image: "/schools/dist.jpg",
     korean: "대전과학기술대학교",
     region: "Daejeon",
     city: ["Daejeon", "대전"],
