@@ -174,7 +174,7 @@ function PartnerRail() {
                   )}
                 </div>
                 <h3>{lang === "ko" ? school.korean : school.name}</h3>
-                {lang === "vi" ? <p lang="ko">{school.korean}</p> : <p>{school.name}</p>}
+                {lang === "vi" ? <p lang="ko">{school.korean}</p> : null}
                 <div className="partner-foot">
                   <span>{field(lang, school.city)}</span>
                   <a href={`/truong#${school.id}`} aria-label={t.seeSchool(lang === "ko" ? school.korean : school.name)}>
@@ -209,15 +209,23 @@ function PartnerRail() {
 }
 
 function usePath() {
-  const [path, setPath] = useState(() => window.location.pathname);
+  const readRoute = () => ({
+    path: window.location.pathname,
+    hash: window.location.hash,
+  });
+  const [route, setRoute] = useState(readRoute);
 
   useEffect(() => {
-    const sync = () => setPath(window.location.pathname);
+    const sync = () => setRoute(readRoute());
     window.addEventListener("popstate", sync);
-    return () => window.removeEventListener("popstate", sync);
+    window.addEventListener("hashchange", sync);
+    return () => {
+      window.removeEventListener("popstate", sync);
+      window.removeEventListener("hashchange", sync);
+    };
   }, []);
 
-  return path;
+  return route;
 }
 
 function optionLabel(t, item, map) {
@@ -232,7 +240,7 @@ export default function App() {
   const [level, setLevel] = useState("Tất cả");
   const [visa, setVisa] = useState("Tất cả");
   const [menuOpen, setMenuOpen] = useState(false);
-  const path = usePath();
+  const { path, hash } = usePath();
 
   useEffect(() => {
     function onClick(event) {
@@ -269,12 +277,13 @@ export default function App() {
   }, [path]);
 
   useEffect(() => {
-    if (window.location.hash) {
-      window.setTimeout(() => document.querySelector(window.location.hash)?.scrollIntoView(), 50);
-    } else if (path !== "/") {
-      window.scrollTo(0, 0);
+    if (hash) {
+      const timer = window.setTimeout(() => document.querySelector(hash)?.scrollIntoView(), 50);
+      return () => window.clearTimeout(timer);
     }
-  }, [path]);
+    if (path !== "/") window.scrollTo(0, 0);
+    return undefined;
+  }, [path, hash]);
 
   const list = schools.filter((school) => {
     if (region !== "Tất cả" && school.region !== region) return false;
@@ -568,7 +577,7 @@ export default function App() {
                     {school.image ? <img className="card-photo" src={school.image} alt="" /> : null}
                     <p className="city">{field(lang, school.city)}{ranks[school.id] ? ` · ${ranks[school.id]}` : ""}</p>
                     <h3>{lang === "ko" ? school.korean : school.name}</h3>
-                    <p className="korean" lang={lang === "ko" ? "vi" : "ko"}>{lang === "ko" ? school.name : school.korean}</p>
+                    {lang === "vi" ? <p className="korean" lang="ko">{school.korean}</p> : null}
                     <p className="meta">{school.visas.join(" · ")} · {school.levels.map((item) => t.levels[item] || item).join(" · ")}</p>
                     <p className="meta">{field(lang, school.fees)}</p>
                     <p className="ref"><a href={`/truong#${school.id}`}>{t.details}</a></p>

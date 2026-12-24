@@ -2,7 +2,7 @@ import { useState } from "react";
 import ConsultForm from "./ConsultForm.jsx";
 import { copy } from "./copy.js";
 import { useLang } from "./lang.jsx";
-import { japanRegions, japanSchools } from "./japanSchools.js";
+import { japanRegionKo, japanRegions, japanSchools } from "./japanSchools.js";
 import { field, levels, ranks, regions, schools, visas } from "./schools.js";
 import { staff } from "./staff.js";
 
@@ -49,8 +49,8 @@ const articleMeta = {
   "/tin-tuc/su-kien-tphcm": { image: "/news-event.jpg" },
 };
 
-const serviceHrefs = ["/vi-sao", "/ho-so", "/truong", "/tieng-han", "/tai-han-quoc", "/sau-tot-nghiep"];
-const serviceImages = ["/svc-1.jpg", "/svc-3.jpg", "/kookmin.jpg", "/svc-2.jpg", "/svc-5.jpg", "/svc-6.jpg"];
+const serviceHrefs = ["/vi-sao", "/ho-so", "/truong", "/du-hoc-nhat", "/tieng-han", "/tai-han-quoc", "/sau-tot-nghiep"];
+const serviceImages = ["/svc-1.jpg", "/svc-3.jpg", "/kookmin.jpg", "/japan/kyoto.jpg", "/svc-2.jpg", "/svc-5.jpg", "/svc-6.jpg"];
 
 const schoolPhoto = {
   yonsei: "/yonsei.jpg",
@@ -118,7 +118,7 @@ function JapanSchoolList() {
           {t.region}
           <select value={region} onChange={(event) => setRegion(event.target.value)}>
             {japanRegions.map((item) => (
-              <option key={item} value={item}>{item === "Tất cả" ? t.all : item}</option>
+              <option key={item} value={item}>{item === "Tất cả" ? t.all : (lang === "ko" ? japanRegionKo[item] : item)}</option>
             ))}
           </select>
         </label>
@@ -128,7 +128,7 @@ function JapanSchoolList() {
           <li key={school.id} id={school.id}>
             <img src={school.image} alt="" />
             <div>
-              <h2>{school.name}</h2>
+              <h2>{lang === "ko" ? school.korean : school.name}</h2>
               <p lang="ja">{school.japanese}</p>
               <p className="lookup-visas">{field(lang, school.city)}</p>
               <dl className="school-facts">
@@ -204,7 +204,7 @@ function SchoolSearch() {
               )}
               <div>
                 <h2>{lang === "ko" ? school.korean : school.name}</h2>
-                <p lang={lang === "ko" ? "vi" : "ko"}>{lang === "ko" ? school.name : school.korean}</p>
+                {lang === "vi" ? <p lang="ko">{school.korean}</p> : null}
                 <p className="lookup-visas">{ranks[school.id] ? `${ranks[school.id]} · ` : ""}{school.visas.map((code) => `${code} ${t.visas[code]}`).join(" · ")}</p>
                 <dl className="school-facts">
                   <dt>{t.factType}</dt><dd>{field(lang, school.type)}{school.founded ? ` · ${school.founded}` : ""}</dd>

@@ -30,6 +30,7 @@ export const japanSchools = [
   {
     id: "arc-tokyo",
     name: "ARC Tokyo Japanese Language School",
+    korean: "ARC 도쿄 일본어학교",
     japanese: "ARC東京日本語学校",
     region: "Tokyo",
     city: ["Iidabashi, Bunkyo, Tokyo", "도쿄 분쿄 이다바시"],
@@ -40,6 +41,7 @@ export const japanSchools = [
   {
     id: "waseda-edu",
     name: "Waseda Edu Language School",
+    korean: "와세다 EDU 일본어학교",
     japanese: "早稲田EDU日本語学校",
     region: "Tokyo",
     city: ["Ichigaya, Tokyo", "도쿄 이치가야"],
@@ -50,6 +52,7 @@ export const japanSchools = [
   {
     id: "akamonkai",
     name: "Akamonkai Japanese Language School",
+    korean: "아카몬카이 일본어학교",
     japanese: "赤門会日本語学校",
     region: "Tokyo",
     city: ["Arakawa, Tokyo", "도쿄 아라카와"],
@@ -60,6 +63,7 @@ export const japanSchools = [
   {
     id: "unitas-tokyo",
     name: "Unitas Japanese Language School Tokyo",
+    korean: "유니타스 일본어학교 도쿄교",
     japanese: "ユニタス日本語学校東京校",
     region: "Tokyo",
     city: ["Shinjuku, Tokyo", "도쿄 신주쿠"],
@@ -70,6 +74,7 @@ export const japanSchools = [
   {
     id: "tcj",
     name: "TCJ Japanese Language School",
+    korean: "TCJ 일본어학원",
     japanese: "TCJ日本語学院",
     region: "Tokyo",
     city: ["Shinanomachi, Shinjuku, Tokyo", "도쿄 신주쿠 시나노마치"],
@@ -80,6 +85,7 @@ export const japanSchools = [
   {
     id: "toshin",
     name: "Toshin Language School",
+    korean: "도신 랭귀지 스쿨",
     japanese: "東進ランゲージスクール",
     region: "Tokyo",
     city: ["Shinjuku, Tokyo", "도쿄 신주쿠"],
@@ -90,6 +96,7 @@ export const japanSchools = [
   {
     id: "canaan",
     name: "Canaan International Education Academy",
+    korean: "카난 국제교육학원",
     japanese: "カナン国際教育学院",
     region: "Tokyo",
     city: ["Koto-ku, Tokyo", "도쿄 고토구"],
@@ -100,6 +107,7 @@ export const japanSchools = [
   {
     id: "jcli",
     name: "Waseda EDU Japanese Language School, Oji",
+    korean: "와세다 EDU 일본어학교 오지교",
     japanese: "早稲田EDU日本語学校 王子校",
     region: "Tokyo",
     city: ["Kita-ku, Tokyo", "도쿄 기타구"],
@@ -110,6 +118,7 @@ export const japanSchools = [
   {
     id: "saitama-is",
     name: "Saitama International School",
+    korean: "사이타마 국제학원",
     japanese: "埼玉国際学園",
     region: "Saitama",
     city: ["Kumagaya, Saitama", "사이타마 구마가야"],
@@ -120,6 +129,7 @@ export const japanSchools = [
   {
     id: "urawa",
     name: "Urawa International Education Center",
+    korean: "우라와 국제교육센터",
     japanese: "浦和国際教育センター",
     region: "Saitama",
     city: ["Urawa, Saitama", "사이타마 우라와"],
@@ -130,6 +140,7 @@ export const japanSchools = [
   {
     id: "futaba",
     name: "Futaba College of Foreign Languages",
+    korean: "후타바 외국어학교",
     japanese: "双葉外語学校",
     region: "Chiba",
     city: ["Chiba", "지바"],
@@ -140,6 +151,7 @@ export const japanSchools = [
   {
     id: "ehle",
     name: "EHLE Institute Japanese Language School",
+    korean: "에루 학원 일본어교육학과",
     japanese: "エール学園日本語教育学科",
     region: "Osaka",
     city: ["Namba, Osaka", "오사카 난바"],
@@ -150,6 +162,7 @@ export const japanSchools = [
   {
     id: "osaka-jla",
     name: "Osaka Japanese Language Academy",
+    korean: "오사카 일본어 아카데미",
     japanese: "大阪日本語アカデミー",
     region: "Osaka",
     city: ["Hirano-ku, Osaka", "오사카 히라노구"],
@@ -160,6 +173,7 @@ export const japanSchools = [
   {
     id: "jis-osaka",
     name: "Japanese International School",
+    korean: "J국제학원",
     japanese: "J国際学院",
     region: "Osaka",
     city: ["Hommachi, Nishi-ku, Osaka", "오사카 니시구 혼마치"],
@@ -170,6 +184,7 @@ export const japanSchools = [
   {
     id: "arc-kyoto",
     name: "ARC Academy Kyoto",
+    korean: "ARC 교토 일본어학교",
     japanese: "ARC京都日本語学校",
     region: "Kyoto",
     city: ["Kyoto", "교토"],
@@ -180,6 +195,7 @@ export const japanSchools = [
   {
     id: "jila-kyoto",
     name: "JILA Kyoto",
+    korean: "일본국제어학아카데미 교토교",
     japanese: "日本国際語学アカデミー京都校",
     region: "Kyoto",
     city: ["Kyoto", "교토"],
@@ -190,6 +206,7 @@ export const japanSchools = [
   {
     id: "kyoshin-kobe",
     name: "Kyoshin Language Academy Kobe",
+    korean: "교신 랭귀지 아카데미 고베교",
     japanese: "京進ランゲージアカデミー神戸校",
     region: "Kobe",
     city: ["Nada-ku, Kobe", "고베 나다구"],
@@ -200,6 +217,7 @@ export const japanSchools = [
   {
     id: "kyoshin-fukuoka",
     name: "Japan Language Academy",
+    korean: "재팬 랭귀지 아카데미",
     japanese: "ジャパンランゲージアカデミー",
     region: "Fukuoka",
     city: ["Umi, Kasuya, Fukuoka", "후쿠오카 가스야 우미"],
@@ -210,6 +228,7 @@ export const japanSchools = [
   {
     id: "jila-fukuoka",
     name: "JILA Fukuoka",
+    korean: "일본국제어학아카데미 후쿠오카교",
     japanese: "日本国際語学アカデミー福岡校",
     region: "Fukuoka",
     city: ["Fukuoka", "후쿠오카"],
@@ -220,6 +239,7 @@ export const japanSchools = [
   {
     id: "jila-hokkaido",
     name: "Japan International Language Academy Hokkaido",
+    korean: "JILA 홋카이도",
     japanese: "JILA北海道",
     region: "Hokkaido",
     city: ["Hakodate, Hokkaido", "홋카이도 하코다테"],
@@ -230,3 +250,14 @@ export const japanSchools = [
 ].map((school) => ({ ...school, image: schoolImage[school.id] || areaImage[school.region] }));
 
 export const japanRegions = ["Tất cả", "Tokyo", "Saitama", "Chiba", "Osaka", "Kyoto", "Kobe", "Fukuoka", "Hokkaido"];
+
+export const japanRegionKo = {
+  Tokyo: "도쿄",
+  Saitama: "사이타마",
+  Chiba: "지바",
+  Osaka: "오사카",
+  Kyoto: "교토",
+  Kobe: "고베",
+  Fukuoka: "후쿠오카",
+  Hokkaido: "홋카이도",
+};

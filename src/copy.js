@@ -364,11 +364,12 @@ const vi = {
     serviceText: "Tư vấn lộ trình theo trình độ, độ tuổi và tài chính. Hỗ trợ hồ sơ visa. Kết nối trường tiếng, đại học, cao đẳng. Hướng dẫn học tiếng Hàn và ôn TOPIK.",
   },
   serviceCards: [
-    ["Tư vấn lộ trình", "Chọn hướng du học phù hợp với trình độ, độ tuổi và điều kiện tài chính của từng học viên."],
+    ["Tư vấn lộ trình", "Chọn hướng du học Hàn Quốc hoặc Nhật Bản phù hợp với trình độ, độ tuổi và điều kiện tài chính của từng học viên."],
     ["Hồ sơ và visa", "Hỗ trợ hoàn thiện hồ sơ và thủ tục visa D-4-1, D-2-1, D-2-2, D-2-6."],
-    ["Kết nối trường", "Kết nối với trường tiếng, đại học và cao đẳng tại Hàn Quốc."],
+    ["Kết nối trường Hàn Quốc", "Kết nối với trường tiếng, đại học và cao đẳng tại Hàn Quốc."],
+    ["Du học Nhật Bản", "Tư vấn trường tiếng, trường chuyên môn, cao đẳng và đại học tại Nhật Bản."],
     ["Tiếng Hàn và TOPIK", "Hướng dẫn học tiếng Hàn và ôn thi TOPIK."],
-    ["Hỗ trợ tại Hàn Quốc", "Hướng dẫn nhập học, chỗ ở và ổn định những ngày đầu."],
+    ["Hỗ trợ tại nước bạn", "Hướng dẫn nhập học, chỗ ở và ổn định những ngày đầu tại Hàn Quốc hoặc Nhật Bản."],
     ["Định hướng tương lai", "Tư vấn việc làm, thực tập và hướng đi sau tốt nghiệp."],
   ],
   jobs: [
@@ -418,7 +419,7 @@ const vi = {
     ["6. Việc làm", "Định hướng làm thêm khi đang học và hướng đi sau tốt nghiệp."],
   ],
   frames: {
-    services: ["Dịch vụ chính", "Giải pháp du học Hàn Quốc toàn diện", "Hỗ trợ từ bước chuẩn bị tại Việt Nam đến khi ổn định học tập và cuộc sống tại Hàn Quốc."],
+    services: ["Dịch vụ chính", "Giải pháp du học Hàn Quốc và Nhật Bản", "Hỗ trợ từ bước chuẩn bị tại Việt Nam đến khi ổn định học tập và cuộc sống tại Hàn Quốc hoặc Nhật Bản."],
     voices: ["Cảm nhận học viên", "Đồng hành hôm nay, thành công ngày mai", "Những chia sẻ từ học viên đã và đang du học tại Hàn Quốc cùng DILAB."],
     jobs: ["Tuyển dụng", "Làm việc cùng DILAB", "Công ty nhận thông tin cộng tác cho tư vấn du học, đào tạo tiếng Hàn và hỗ trợ hồ sơ."],
     contact: ["Liên hệ", "DILAB sẵn sàng nghe bạn", "Gọi, nhắn Zalo hoặc gửi mẫu tư vấn. Công ty dùng đúng địa chỉ và số đã đăng ký."],
@@ -707,7 +708,7 @@ const ko = {
   ],
   consultAlt: "서울 궁궐 지붕 앞의 흰 꽃",
   addressLabel: "주소",
-  address: "Số 16, ngõ 48 Nguyễn Chánh, phường Yên Hòa, Hà Nội",
+  address: "베트남 하노이 옌호아, 응우옌짠 골목 48, 16호",
   emailLabel: "이메일",
   footerBlurb: "분명하고 성실한 상담으로 베트남 학생의 한국·일본 유학을 함께합니다.",
   footerLinks: "바로가기",
@@ -882,7 +883,7 @@ const ko = {
   aboutPage: {
     kicker: "회사 소개",
     title: "DILAB과 함께하는 한국·일본 유학",
-    lead: "주식회사 D.I.LAB은 2026년 10월 26일에 설립되었고, 2026년 12월 17일에 상호를 변경했습니다. 본사는 하노이 Yên Hòa, ngõ 48 Nguyễn Chánh 16번지입니다. 사업자등록번호는 0111675488입니다.",
+    lead: "주식회사 D.I.LAB은 2026년 10월 26일에 설립되었고, 2026년 12월 17일에 상호를 변경했습니다. 본사는 베트남 하노이 옌호아, 응우옌짠 골목 48, 16호입니다. 사업자등록번호는 0111675488입니다.",
     story: "회사는 회장 Bùi Thanh Tùng이 이끕니다. DILAB은 한국과 일본 유학을 상담하고, D-4·D-2·E-9·E-7 비자로 한국에 가는 사람을 위한 KT 유심도 안내합니다. 자본금은 10억 동입니다.",
     chairmanAlt: "회장 Bùi Thanh Tùng",
     chairmanRole: "회장",
@@ -896,11 +897,12 @@ const ko = {
     serviceText: "실력, 나이, 비용에 맞춘 경로 상담. 비자 서류 지원. 어학당, 대학, 전문대학 연결. 한국어와 TOPIK 안내.",
   },
   serviceCards: [
-    ["경로 상담", "실력, 나이, 비용에 맞는 유학 방향을 고릅니다."],
+    ["경로 상담", "실력, 나이, 비용에 맞는 한국 또는 일본 유학 방향을 고릅니다."],
     ["서류와 비자", "D-4-1, D-2-1, D-2-2, D-2-6 서류와 절차를 돕습니다."],
-    ["학교 연결", "한국의 어학당, 대학교, 전문대학과 연결합니다."],
+    ["한국 학교 연결", "한국의 어학당, 대학교, 전문대학과 연결합니다."],
+    ["일본 유학", "일본의 어학원, 전문학교, 전문대, 대학 과정을 안내합니다."],
     ["한국어와 TOPIK", "한국어 학습과 TOPIK 준비를 안내합니다."],
-    ["한국 현지 지원", "입학, 거주지, 첫날의 정착을 안내합니다."],
+    ["현지 지원", "한국 또는 일본에서 입학, 거주지, 첫날의 정착을 안내합니다."],
     ["미래 설계", "취업, 인턴, 졸업 이후 방향을 상담합니다."],
   ],
   jobs: [
@@ -950,7 +952,7 @@ const ko = {
     ["6. 취업", "재학 중 아르바이트와 졸업 후 방향을 안내합니다."],
   ],
   frames: {
-    services: ["주요 서비스", "한국 유학을 한 번에", "베트남에서의 준비부터 한국에서 학업과 생활이 자리 잡을 때까지 돕습니다."],
+    services: ["주요 서비스", "한국·일본 유학 안내", "베트남에서의 준비부터 한국 또는 일본에서 학업과 생활이 자리 잡을 때까지 돕습니다."],
     voices: ["수강생 후기", "오늘의 동행이 내일의 결과로", "DILAB과 함께 한국에서 공부했거나 공부 중인 학생들의 이야기입니다."],
     jobs: ["채용", "DILAB과 함께 일하기", "유학 상담, 한국어 교육, 서류 지원 협업 정보를 받습니다."],
     contact: ["문의", "DILAB이 듣습니다", "전화, Zalo, 상담 양식 중 편한 방법으로 연락하세요. 등록된 주소와 번호를 사용합니다."],
@@ -1055,7 +1057,7 @@ const ko = {
       imageAlt: "유학 상담 자리",
       paragraphs: [
         "호찌민시의 학생은 DILAB 상담 시간을 신청할 수 있습니다.",
-        "상담에서는 실력, 나이, 예산, 학교, 비자 종류를 봅니다. 회사 본사는 하노이 Yên Hòa, ngõ 48 Nguyễn Chánh 16번지입니다.",
+        "상담에서는 실력, 나이, 예산, 학교, 비자 종류를 봅니다. 회사 본사는 베트남 하노이 옌호아, 응우옌짠 골목 48, 16호입니다.",
         "문의 페이지의 양식으로 신청하거나 0928 188 811로 전화하세요.",
       ],
     },
